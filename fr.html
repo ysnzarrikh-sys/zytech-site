@@ -278,6 +278,65 @@ body{padding-bottom:76px}
   .hero-in{padding-block:44px 40px}
 }
 
+
+/* ---------- smart locks ---------- */
+.feature-list{display:grid;gap:8px;margin:18px 0 0}
+.feature-list li{
+  position:relative;padding-inline-start:26px;font-size:.97rem;color:var(--ink-2);font-weight:600;
+}
+.feature-list li::before{
+  content:"";position:absolute;inset-inline-start:0;top:.55em;width:12px;height:12px;border-radius:3px;
+  background:var(--brand);opacity:.9;
+}
+.locks-media img{
+  width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);
+  box-shadow:var(--shadow);object-fit:cover;
+}
+.fineprint{font-size:.85rem;color:var(--muted);margin-top:14px}
+
+/* ---------- gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+@media (min-width:720px){.gallery{grid-template-columns:repeat(3,1fr);gap:14px}}
+.shot{display:block;border-radius:12px;overflow:hidden;background:#e8eef6;border:1px solid var(--line)}
+.shot img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .3s ease}
+.shot:hover img{transform:scale(1.03)}
+
+/* ---------- lightbox ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:120;background:rgba(6,12,22,.94);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:88vh;width:auto;height:auto;border-radius:10px}
+.lightbox button{
+  position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:22px;
+  line-height:1;cursor:pointer;
+}
+
+/* ---------- devis form ---------- */
+.devis{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.devis h3{font-size:1.05rem;margin-bottom:.2em}
+.devis > p.devis-note{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+.devis label{display:block;margin-bottom:12px;font-size:.9rem;font-weight:700;color:var(--ink-2)}
+.devis input[type=text],.devis input[type=tel],.devis select,.devis textarea{
+  width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;font-size:1rem;background:#fbfcfe;color:var(--text);
+}
+.devis textarea{resize:vertical;min-height:76px}
+.devis select{appearance:none;background-image:none}
+.devis fieldset{border:0;padding:0;margin:0 0 12px}
+.devis legend{font-size:.9rem;font-weight:700;color:var(--ink-2);padding:0;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border:1px solid var(--line);
+  border-radius:999px;font-weight:600;font-size:.95rem;background:#fbfcfe;cursor:pointer}
+.pill input{accent-color:var(--brand);margin:0}
+.pill:has(input:checked){border-color:var(--brand);background:#eaf2fd;color:var(--brand-dark)}
+.form-error{color:#b3261e;font-size:.9rem;font-weight:700;margin:6px 0 10px}
+.devis .btn{margin-top:8px}
+.devis .or-call{font-size:.88rem;color:var(--muted);margin:12px 0 0;text-align:center}
+.devis .or-call a{font-weight:700}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308111f'/%3E%3Cpath d='M9 10h14l-9 12h9' stroke='%237fb4ff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
@@ -301,6 +360,8 @@ body{padding-bottom:76px}
       <a href="#services">Services</a>
       <a href="#how">Méthode</a>
       <a href="#system">Le système</a>
+      <a href="#locks">Serrures</a>
+      <a href="#work">Réalisations</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -319,6 +380,8 @@ body{padding-bottom:76px}
       <li><a href="#how">Méthode</a></li>
       <li><a href="#system">Composants du système</a></li>
       <li><a href="#criteria">Critères de choix</a></li>
+      <li><a href="#locks">Serrures connectées</a></li>
+      <li><a href="#work">Réalisations</a></li>
       <li><a href="#faq">Questions fréquentes</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="index.html" hreflang="ar" lang="ar">النسخة العربية</a></li>
@@ -431,6 +494,34 @@ body{padding-bottom:76px}
           <h3>Maintenance et intervention</h3>
           <p>Nettoyage et réglage du matériel, dépannage, remplacement de ce qui ne fonctionne plus, pour que le système reste utilisable.</p>
         </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/><path d="M12 16.9V18.5"/></svg></div>
+          <h3>Serrures connectées</h3>
+          <p>Vente et pose de serrures connectées : ouverture par visage, empreinte, code ou badge, avec clé de secours.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="locks">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Nouveau</span>
+        <h2>Serrures connectées</h2>
+        <p class="lead">Une serrure connectée, c'est une clé de moins dans la poche et plusieurs façons d'entrer pour vous et pour ceux à qui vous faites confiance. Nous la vendons, nous la posons et nous réglons chaque mode d'ouverture avec vous avant de partir.</p>
+        <ul class="feature-list">
+          <li>Ouverture par reconnaissance du visage, caméra intégrée</li>
+          <li>Ouverture par empreinte</li>
+          <li>Ouverture par code</li>
+          <li>Ouverture par badge</li>
+          <li>Clé mécanique de secours</li>
+          <li>Pose sur portes bois et métal</li>
+        </ul>
+        <p class="fineprint">Ce sont les modes d'ouverture des serrures que nous posons. Les autres détails (batterie, application, nombre d'utilisateurs) sont expliqués lors de la visite, selon la serrure choisie.</p>
+      </div>
+      <div class="locks-media">
+        <img src="realisation-1.jpg" width="1000" height="1169" decoding="async" alt="Serrure connectée avec caméra posée sur une porte">
       </div>
     </div>
   </section>
@@ -497,6 +588,23 @@ body{padding-bottom:76px}
     </div>
   </section>
 
+  <section class="section" id="work">
+    <div class="wrap">
+      <span class="eyebrow">Réalisations</span>
+      <h2>Quelques poses que nous avons faites</h2>
+      <p class="lead">Des serrures connectées posées à Casablanca. Touchez une photo pour l'agrandir.</p>
+      <div class="gallery">
+        <a class="shot" href="realisation-1.jpg"><img src="realisation-1.jpg" loading="lazy" decoding="async" alt="Pose d'une serrure connectée, photo 1" width="1000" height="1169"></a>
+        <a class="shot" href="realisation-2.jpg"><img src="realisation-2.jpg" loading="lazy" decoding="async" alt="Pose d'une serrure connectée, photo 2" width="1000" height="1333"></a>
+        <a class="shot" href="realisation-3.jpg"><img src="realisation-3.jpg" loading="lazy" decoding="async" alt="Pose d'une serrure connectée, photo 3" width="1000" height="1333"></a>
+        <a class="shot" href="realisation-4.jpg"><img src="realisation-4.jpg" loading="lazy" decoding="async" alt="Pose d'une serrure connectée, photo 4" width="1000" height="1333"></a>
+        <a class="shot" href="realisation-5.jpg"><img src="realisation-5.jpg" loading="lazy" decoding="async" alt="Pose d'une serrure connectée, photo 5" width="1000" height="1333"></a>
+        <a class="shot" href="realisation-6.jpg"><img src="realisation-6.jpg" loading="lazy" decoding="async" alt="Pose d'une serrure connectée, photo 6" width="1000" height="1333"></a>
+        <a class="shot" href="realisation-7.jpg"><img src="realisation-7.jpg" loading="lazy" decoding="async" alt="Pose d'une serrure connectée, photo 7" width="1000" height="1333"></a>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--soft" id="faq">
     <div class="wrap">
       <span class="eyebrow">Questions fréquentes</span>
@@ -519,16 +627,52 @@ body{padding-bottom:76px}
 
       <div class="contact-grid" style="margin-top:28px">
         <div>
-          <div class="contact-actions">
-            <a class="btn btn-wa btn-block" href="https://wa.me/212698618328?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20l%27installation%20de%20cam%C3%A9ras%20de%20surveillance" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.9-5.2c-.5-.9-.8-1.8-.7-2.6 0-.6.6-1.5 1.1-1.7.3-.1.6 0 .8.4l.8 1.7c.1.3 0 .5-.2.7l-.4.5c-.1.2-.2.4 0 .7.5.9 1.4 1.8 2.5 2.3.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.3.2.4.5.3.8Z"/></svg>
-              Écrire sur WhatsApp
-            </a>
-            <a class="btn btn-call btn-block" href="tel:+212698618328">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-              Appeler maintenant
-            </a>
-          </div>
+                    <form class="devis" id="devis" novalidate data-title="Demande de devis — Zytech Solutions" data-lang="fr">
+            <h3>Demander un devis</h3>
+            <p class="devis-note">Remplissez les champs et appuyez : le message se compose tout seul et WhatsApp s'ouvre.</p>
+            <label>Nom
+              <input type="text" name="name" data-field data-label="Nom" autocomplete="name" required>
+            </label>
+            <label>Téléphone
+              <input type="tel" name="phone" data-field data-label="Téléphone" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00" required>
+            </label>
+            <label>Service
+              <select name="service" data-field data-label="Service">
+                <option value="Caméras de surveillance">Caméras de surveillance</option>
+                <option value="Enregistreur et stockage">Enregistreur et stockage</option>
+                <option value="Réseau et câblage">Réseau et câblage</option>
+                <option value="Serrures connectées">Serrures connectées</option>
+                <option value="Sécurité et contrôle d'accès">Sécurité et contrôle d'accès</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </label>
+            <label>Lieu
+              <input type="text" name="place" data-field data-label="Lieu" placeholder="Quartier ou ville">
+            </label>
+            <fieldset>
+              <legend>Pour les serrures : type de porte</legend>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="doortype" value="intérieure" data-field data-label="Type de porte"><span>Intérieure</span></label>
+                <label class="pill"><input type="radio" name="doortype" value="extérieure" data-field data-label="Type de porte"><span>Extérieure</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Matériau de la porte</legend>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="door" value="fer" data-field data-label="Matériau"><span>Fer</span></label>
+                <label class="pill"><input type="radio" name="door" value="aluminium" data-field data-label="Matériau"><span>Aluminium</span></label>
+                <label class="pill"><input type="radio" name="door" value="bois" data-field data-label="Matériau"><span>Bois</span></label>
+              </div>
+            </fieldset>
+            <label>Détails
+              <textarea name="note" rows="3" data-field data-label="Détails" placeholder="Ex. : petit commerce, 4 caméras"></textarea>
+            </label>
+            <p class="form-error" id="formError" role="alert" hidden>Indiquez le nom et le téléphone avant d'envoyer.</p>
+            <button class="btn btn-wa btn-block" type="submit">Envoyer sur WhatsApp</button>
+            <button class="btn btn-ghost btn-block" type="button" id="mailBtn">Envoyer par e-mail</button>
+            <p class="or-call">Ou appelez directement : <a href="tel:+212698618328" dir="ltr">+212 698 618 328</a></p>
+          </form>
+
         </div>
 
         <div class="grid" style="gap:14px">
@@ -617,6 +761,96 @@ body{padding-bottom:76px}
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+
+/* ---------- gallery lightbox ---------- */
+(function () {
+  var box = null;
+  function close() {
+    if (!box) return;
+    box.classList.remove('open');
+    box.querySelector('img').removeAttribute('src');
+    document.documentElement.style.overflow = '';
+  }
+  function open(href, alt) {
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'lightbox';
+      box.setAttribute('role', 'dialog');
+      box.innerHTML = '<button type="button" aria-label="إغلاق / Fermer">\u00d7</button><img alt="">';
+      document.body.appendChild(box);
+      box.addEventListener('click', function (e) {
+        if (e.target === box || e.target.tagName === 'BUTTON') close();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') close();
+      });
+    }
+    var img = box.querySelector('img');
+    img.src = href;
+    img.alt = alt || '';
+    box.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.shot') : null;
+    if (!a) return;
+    var thumb = a.querySelector('img');
+    e.preventDefault();
+    open(a.getAttribute('href'), thumb ? thumb.alt : '');
+  });
+})();
+
+/* ---------- devis form: compose a WhatsApp or e-mail message ---------- */
+(function () {
+  var form = document.getElementById('devis');
+  if (!form) return;
+  var err = document.getElementById('formError');
+
+  function field(name) { return form.querySelector('[name="' + name + '"]'); }
+
+  function compose() {
+    var parts = [];
+    var title = form.getAttribute('data-title');
+    if (title) parts.push(title);
+    var fields = form.querySelectorAll('[data-field]');
+    for (var i = 0; i < fields.length; i++) {
+      var el = fields[i];
+      if (el.type === 'radio') {
+        if (!el.checked) continue;
+      } else if (!(el.value || '').trim()) {
+        continue;
+      }
+      var label = el.getAttribute('data-label') || el.name;
+      var value = el.type === 'radio' ? el.value : el.value.trim();
+      parts.push(label + ': ' + value);
+    }
+    return parts.join('\n');
+  }
+
+  function valid() {
+    var ok = field('name').value.trim() && field('phone').value.trim();
+    if (err) err.hidden = !!ok;
+    if (!ok) (field('name').value.trim() ? field('phone') : field('name')).focus();
+    return !!ok;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!valid()) return;
+    window.location.href = 'https://wa.me/212698618328?text=' + encodeURIComponent(compose());
+  });
+
+  var mail = document.getElementById('mailBtn');
+  if (mail) {
+    mail.addEventListener('click', function () {
+      if (!valid()) return;
+      var fr = form.getAttribute('data-lang') === 'fr';
+      var subject = fr ? 'Demande de devis — site Zytech' : 'طلب عرض ثمن — موقع Zytech';
+      window.location.href = 'mailto:zytechsolutions580@gmail.com?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(compose());
+    });
   }
 })();
 
