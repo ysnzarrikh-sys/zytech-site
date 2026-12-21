@@ -438,6 +438,25 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   #quoteSheet .qs-meta{gap:1mm 8mm}
 }
 
+/* ---------- devis: lock lines, pill spacing ---------- */
+.blk-hint{font-size:.85rem;color:var(--muted);margin:-2px 0 10px}
+.lockline{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.ll-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ll-num{font-weight:800;color:var(--brand-dark);font-size:.9rem}
+.ll-del{background:none;border:0;color:#b3261e;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;padding:6px 4px}
+.ll-sub{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:.88rem;color:var(--muted)}
+.ll-sub b{color:var(--ink);font-size:.98rem;white-space:nowrap}
+.add-line{margin:0 0 14px;border-style:dashed}
+.pill{gap:12px;padding:11px 15px;min-height:44px}
+.pill input{width:18px;height:18px;flex:0 0 auto;margin:0}
+.pick{grid-template-columns:18px 1fr;gap:0 10px}
+
+/* specificity fix: .devis label{display:block} was overriding the pill/card layout */
+.devis .pill{display:inline-flex;align-items:center;gap:12px;padding:11px 15px;min-height:44px;margin:0}
+.devis .pill input{width:18px;height:18px;flex:0 0 auto;margin:0}
+.devis .pick{display:grid;grid-template-columns:18px 1fr;gap:0 10px;align-items:start;padding:11px 12px}
+.devis .pick input{width:18px;height:18px;margin:2px 0 0}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308111f'/%3E%3Cpath d='M9 10h14l-9 12h9' stroke='%237fb4ff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
@@ -832,28 +851,33 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
     <div class="blk" data-blk="locks">
       <h4>Serrures connectées</h4>
-      <fieldset>
-        <legend>Type de porte</legend>
-        <div class="pills">
-          <label class="pill"><input type="radio" name="doortype" value="intérieure"><span>Intérieure</span></label>
-          <label class="pill"><input type="radio" name="doortype" value="extérieure"><span>Extérieure</span></label>
+      <p class="blk-hint">Une ligne par porte : type, matériau, nombre de portes et nombre de serrures.</p>
+      <div id="lockLines">
+        <div class="lockline">
+          <div class="ll-head"><span class="ll-num">Porte 1</span><button type="button" class="ll-del" hidden>Supprimer</button></div>
+          <fieldset>
+            <legend>Type de porte</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="ltype" value="extérieure" data-price="2600"><span>Extérieure</span></label>
+              <label class="pill"><input type="radio" name="ltype" value="intérieure" data-price="2400"><span>Intérieure</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Matériau de la porte</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="lmat" value="fer" data-price="2000"><span>Fer</span></label>
+              <label class="pill"><input type="radio" name="lmat" value="aluminium" data-price="1800"><span>Aluminium</span></label>
+              <label class="pill"><input type="radio" name="lmat" value="bois" data-price="1400"><span>Bois</span></label>
+            </div>
+          </fieldset>
+          <div class="qty-row">
+            <label class="qty"><span>Portes</span><input type="number" name="ldoors" min="1" max="50" step="1" value="1" inputmode="numeric"></label>
+            <label class="qty"><span>Serrures</span><input type="number" name="llocks" min="1" max="50" step="1" value="1" inputmode="numeric"></label>
+          </div>
+          <p class="ll-sub"><span>Sous-total ligne</span><b>—</b></p>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend>Matériau de la porte</legend>
-        <div class="pills">
-          <label class="pill"><input type="radio" name="door" value="fer" data-price="2000"><span>Fer</span></label>
-          <label class="pill"><input type="radio" name="door" value="aluminium" data-price="1800"><span>Aluminium</span></label>
-          <label class="pill"><input type="radio" name="door" value="bois" data-price="1400"><span>Bois</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Nombre de serrures</legend>
-        <div class="qty-row">
-          <label class="qty"><span>Extérieures</span><input type="number" name="qtyExt" min="0" max="50" step="1" value="0" inputmode="numeric" data-unit="2600"></label>
-          <label class="qty"><span>Intérieures</span><input type="number" name="qtyInt" min="0" max="50" step="1" value="0" inputmode="numeric" data-unit="2400"></label>
-        </div>
-      </fieldset>
+      </div>
+      <button type="button" class="btn btn-ghost btn-block add-line" id="addLine">+ Ajouter une porte</button>
       <fieldset>
         <legend>Zone de déplacement</legend>
         <div class="pills">
@@ -1028,7 +1052,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   });
 })();
 
-/* ---------- devis: two steps, service blocks, estimate, WhatsApp / e-mail message, printable request ---------- */
+/* ---------- devis: two steps, service blocks, per-door lock lines, printable request ---------- */
 (function () {
   var form = document.getElementById('devis');
   if (!form) return;
@@ -1038,10 +1062,12 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   var step1Err = document.getElementById('step1Error');
   var err = document.getElementById('formError');
   var estBox = document.getElementById('estimate');
+  var linesBox = document.getElementById('lockLines');
 
   var TXT = {
     ar: {
       cur: 'درهم',
+      sep: '، ',
       servicesHead: '— الخدمات المطلوبة —',
       svc: { cameras: 'كاميرات المراقبة', alarm: 'سيستيم ألارم', sound: 'سيستيم صوتي', locks: 'أقفال ذكية' },
       afterVisit: 'بعد المعاينة',
@@ -1050,10 +1076,11 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       camPtz: 'كاميرات PTZ VF', camRec: 'DVR / NVR', camCable: 'الكابل', camDisk: 'الديسك الصلب',
       alarmQty: 'عدد وحدات الألارم', alarmNote: 'تفاصيل الألارم',
       soundQty: 'عدد وحدات الصوت', soundNote: 'تفاصيل الصوت',
-      doorType: 'نوع الباب', doorMat: 'مادة الباب', qtyExt: 'أقفال خارجية', qtyInt: 'أقفال داخلية', zone: 'منطقة التنقل',
+      doorType: 'نوع الباب', doorMat: 'مادة الباب', doorsLbl: 'عدد الأبواب', locksLbl: 'عدد الأقفال', doorsShort: 'الأبواب', locksShort: 'الأقفال', zone: 'منطقة التنقل',
+      lineN: 'باب', lineSub: 'مجموع السطر', delLine: 'حذف',
+      ext: 'خارجي', int: 'داخلي', iron: 'حديد', alu: 'ألمنيوم', wood: 'عود',
       estHead: '— التقدير —', locksLine: 'الأقفال', installLine: 'التركيب', travelLine: 'التنقل',
       totalLabel: 'المجموع التقديري', estNote: '(تقدير أولي، يُؤكَّد بعد المعاينة)',
-      noInstall: 'يُحدَّد بعد اختيار مادة الباب', withoutInstall: ' (بدون التركيب)',
       custHead: '— معلومات الزبون —',
       fName: 'الاسم', fPhone: 'الهاتف', fCompany: 'الشركة', fEmail: 'الإيميل', fCity: 'المدينة',
       sheetDate: 'التاريخ', sheetName: 'الزبون', sheetCompany: 'الشركة', sheetEmail: 'الإيميل', sheetCity: 'المدينة',
@@ -1061,6 +1088,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     },
     fr: {
       cur: 'DH',
+      sep: ', ',
       servicesHead: '— Prestations demandées —',
       svc: { cameras: 'Caméras de surveillance', alarm: "Système d'alarme", sound: 'Système sonore', locks: 'Serrures connectées' },
       afterVisit: 'après visite',
@@ -1069,10 +1097,11 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       camPtz: 'Caméras PTZ VF', camRec: 'DVR / NVR', camCable: 'Câble', camDisk: 'Disque dur',
       alarmQty: 'Quantité (alarme)', alarmNote: 'Détails',
       soundQty: 'Quantité (son)', soundNote: 'Détails',
-      doorType: 'Type de porte', doorMat: 'Matériau', qtyExt: 'Serrures extérieures', qtyInt: 'Serrures intérieures', zone: 'Zone de déplacement',
+      doorType: 'Type de porte', doorMat: 'Matériau', doorsLbl: 'Portes', locksLbl: 'Serrures', doorsShort: 'Portes', locksShort: 'Serrures', zone: 'Zone de déplacement',
+      lineN: 'Porte', lineSub: 'Sous-total ligne', delLine: 'Supprimer',
+      ext: 'extérieure', int: 'intérieure', iron: 'fer', alu: 'aluminium', wood: 'bois',
       estHead: '— Estimation —', locksLine: 'Serrures', installLine: 'Pose', travelLine: 'Déplacement',
       totalLabel: 'Total estimé', estNote: '(estimation indicative, confirmée après la visite)',
-      noInstall: 'à définir après le choix du matériau', withoutInstall: ' (hors pose)',
       custHead: '— Coordonnées —',
       fName: 'Nom', fPhone: 'Téléphone', fCompany: 'Société', fEmail: 'E-mail', fCity: 'Ville',
       sheetDate: 'Date', sheetName: 'Client', sheetCompany: 'Société', sheetEmail: 'E-mail', sheetCity: 'Ville',
@@ -1080,6 +1109,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     }
   };
   var T = TXT[lang];
+
+  var LTYPE = [{ v: T.ext, p: 2600 }, { v: T.int, p: 2400 }];
+  var LMAT = [{ v: T.iron, p: 2000 }, { v: T.alu, p: 1800 }, { v: T.wood, p: 1400 }];
 
   function field(name) { return form.querySelector('[name="' + name + '"]'); }
   function num(el) { if (!el) return 0; var v = parseInt(el.value, 10); return isNaN(v) || v < 0 ? 0 : v; }
@@ -1100,48 +1132,105 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     for (var i = 0; i < blocks.length; i++) blocks[i].hidden = !on(blocks[i].getAttribute('data-blk'));
   }
 
-  /* ---- lock estimate (the only prices we have) ---- */
+  /* ---- lock lines ---- */
+  function pillsHTML(name, items) {
+    return '<div class="pills">' + items.map(function (it) {
+      return '<label class="pill"><input type="radio" name="' + name + '" value="' + it.v + '" data-price="' + it.p + '"><span>' + it.v + '</span></label>';
+    }).join('') + '</div>';
+  }
+  function lineHTML(i) {
+    return '<div class="lockline">' +
+      '<div class="ll-head"><span class="ll-num">' + T.lineN + ' ' + (i + 1) + '</span>' +
+      '<button type="button" class="ll-del">' + T.delLine + '</button></div>' +
+      '<fieldset><legend>' + T.doorType + '</legend>' + pillsHTML('ltype_' + i, LTYPE) + '</fieldset>' +
+      '<fieldset><legend>' + T.doorMat + '</legend>' + pillsHTML('lmat_' + i, LMAT) + '</fieldset>' +
+      '<div class="qty-row">' +
+      '<label class="qty"><span>' + T.doorsLbl + '</span><input type="number" name="ldoors_' + i + '" min="1" max="50" step="1" value="1" inputmode="numeric"></label>' +
+      '<label class="qty"><span>' + T.locksLbl + '</span><input type="number" name="llocks_' + i + '" min="1" max="50" step="1" value="1" inputmode="numeric"></label>' +
+      '</div>' +
+      '<p class="ll-sub"><span>' + T.lineSub + '</span><b>—</b></p>' +
+      '</div>';
+  }
+  function lineEls() { return linesBox ? linesBox.querySelectorAll('.lockline') : []; }
+  function renumber() {
+    var els = lineEls();
+    for (var i = 0; i < els.length; i++) {
+      var n = els[i].querySelector('.ll-num');
+      if (n) n.textContent = T.lineN + ' ' + (i + 1);
+      var del = els[i].querySelector('.ll-del');
+      if (del) del.hidden = els.length < 2;
+    }
+  }
+  function resetLines() {
+    if (!linesBox) return;
+    linesBox.innerHTML = lineHTML(0);
+    renumber();
+  }
+  function addLine() {
+    if (!linesBox) return;
+    var i = lineEls().length;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = lineHTML(i);
+    linesBox.appendChild(wrap.firstChild);
+    renumber();
+    render();
+  }
+  function lineData(el) {
+    var t = el.querySelector('input[type="radio"][name^="ltype"]:checked');
+    var m = el.querySelector('input[type="radio"][name^="lmat"]:checked');
+    var dEl = el.querySelector('input[type="number"][name^="ldoors"]');
+    var lEl = el.querySelector('input[type="number"][name^="llocks"]');
+    var doors = num(dEl), locks = num(lEl);
+    var unit = t ? (parseInt(t.getAttribute('data-price'), 10) || 0) : 0;
+    var inst = m ? (parseInt(m.getAttribute('data-price'), 10) || 0) : 0;
+    return {
+      type: t ? t.value : '', mat: m ? m.value : '',
+      doors: doors, locks: locks, unit: unit, inst: inst,
+      lockCost: t ? locks * unit : 0,
+      instCost: m ? doors * inst : 0,
+      done: !!(t && m && doors > 0),
+      el: el
+    };
+  }
+  function linesData() {
+    var els = lineEls(), out = [];
+    for (var i = 0; i < els.length; i++) out.push(lineData(els[i]));
+    return out;
+  }
+
   function calc() {
-    var qExt = field('qtyExt'), qInt = field('qtyInt');
-    var ext = num(qExt), int = num(qInt);
-    var unitExt = qExt ? (parseInt(qExt.getAttribute('data-unit'), 10) || 0) : 0;
-    var unitInt = qInt ? (parseInt(qInt.getAttribute('data-unit'), 10) || 0) : 0;
-    var doors = ext + int;
-    var locks = ext * unitExt + int * unitInt;
-    var mat = form.querySelector('[name="door"]:checked');
-    var perDoor = mat ? (parseInt(mat.getAttribute('data-price'), 10) || 0) : null;
-    var install = perDoor === null ? null : doors * perDoor;
+    var ls = linesData();
+    var locks = 0, install = 0, done = 0;
+    ls.forEach(function (l) {
+      if (!l.done) return;
+      done++;
+      locks += l.lockCost;
+      install += l.instCost;
+    });
     var zoneEl = form.querySelector('[name="zone"]:checked');
     var travel = zoneEl ? (parseInt(zoneEl.getAttribute('data-price'), 10) || 0) : 0;
-    var total = locks + (install === null ? 0 : install) + travel;
     return {
-      ext: ext, int: int, doors: doors, locks: locks, unitExt: unitExt, unitInt: unitInt,
-      perDoor: perDoor, install: install, travel: travel,
-      zoneLabel: zoneEl ? zoneEl.value : '', total: total,
-      material: mat ? mat.value : '', doorType: radio('doortype')
+      lines: ls, count: done, locks: locks, install: install,
+      travel: travel, zoneLabel: zoneEl ? zoneEl.value : '',
+      total: locks + install + travel
     };
   }
 
   function render() {
-    if (!estBox) return null;
     var c = calc();
-    if (!on('locks') || c.doors === 0) { estBox.hidden = true; return c; }
+    c.lines.forEach(function (l) {
+      var b = l.el.querySelector('.ll-sub b');
+      if (b) b.textContent = l.done ? money(l.lockCost + l.instCost) : '—';
+    });
+    if (!estBox) return c;
+    if (!on('locks') || c.count === 0) { estBox.hidden = true; return c; }
     estBox.hidden = false;
     var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
     set('estLocks', money(c.locks));
-    set('estInstall', c.install === null ? T.noInstall : money(c.install));
+    set('estInstall', money(c.install));
     set('estTravel', money(c.travel));
-    set('estTotal', money(c.total) + (c.install === null ? T.withoutInstall : ''));
+    set('estTotal', money(c.total));
     return c;
-  }
-
-  function syncDefaults() {
-    var ext = field('qtyExt'), int = field('qtyInt');
-    if (!ext || !int || !on('locks')) return;
-    if (num(ext) || num(int)) return;
-    var v = radio('doortype').toLowerCase();
-    if (v.indexOf('خارج') !== -1 || v.indexOf('ext') !== -1) ext.value = 1;
-    else if (v) int.value = 1;
   }
 
   /* ---- selection lines ---- */
@@ -1163,14 +1252,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     if (val(noteName)) L.push([noteLabel, val(noteName)]);
     return L;
   }
-  function lockLines() {
-    var c = calc(), L = [];
-    if (c.doorType) L.push([T.doorType, c.doorType]);
-    if (c.material) L.push([T.doorMat, c.material]);
-    if (c.ext) L.push([T.qtyExt, String(c.ext)]);
-    if (c.int) L.push([T.qtyInt, String(c.int)]);
-    if (c.zoneLabel) L.push([T.zone, c.zoneLabel]);
-    return L;
+  function lockSummary(l, i) {
+    return T.lineN + ' ' + (i + 1) + ': ' + l.type + T.sep + l.mat + T.sep +
+      T.doorsShort + ': ' + l.doors + T.sep + T.locksShort + ': ' + l.locks + ' — ' + money(l.lockCost + l.instCost);
   }
   function custLines() {
     var L = [];
@@ -1208,17 +1292,17 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     }
     if (on('locks')) {
       out.push('', '— ' + T.svc.locks + ' —');
-      var lk = lockLines();
-      if (lk.length) out = out.concat(pairsText(lk));
       var c = calc();
-      if (c.doors === 0) {
+      var any = false;
+      c.lines.forEach(function (l, i) { if (l.done) { out.push(lockSummary(l, i)); any = true; } });
+      if (!any) {
         out.push(T.locksLine + ': ' + T.noQty);
       } else {
         out.push(T.estHead);
         out.push(T.locksLine + ': ' + money(c.locks));
-        out.push(T.installLine + ': ' + (c.install === null ? T.noInstall : money(c.install)));
+        out.push(T.installLine + ': ' + money(c.install));
         out.push(T.travelLine + ': ' + money(c.travel));
-        out.push(T.totalLabel + ': ' + money(c.total) + (c.install === null ? T.withoutInstall : ''));
+        out.push(T.totalLabel + ': ' + money(c.total));
         out.push(T.estNote);
       }
     }
@@ -1241,19 +1325,20 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     if (text !== undefined && text !== null) e.textContent = text;
     return e;
   }
+  function isNum(v) { return /^[0-9]/.test(String(v)); }
   function mkTable(headers, rows, foot) {
     var t = el('table');
     var many = !!(headers && headers.length > 2);
     if (headers) {
       var th = el('thead'), htr = el('tr');
-      headers.forEach(function (h, i) { htr.appendChild(el('th', i ? 'num' : '', h)); });
+      headers.forEach(function (h, i) { htr.appendChild(el('th', i && many ? 'num' : '', h)); });
       th.appendChild(htr); t.appendChild(th);
     }
     var tb = el('tbody');
     rows.forEach(function (r) {
       var tr = el('tr');
       r.forEach(function (c, i) {
-        var td = el('td', i && many ? 'num' : '', c);
+        var td = el('td', i && many && isNum(c) ? 'num' : '', c);
         if (!many && i === 1) td.setAttribute('dir', 'auto');
         tr.appendChild(td);
       });
@@ -1296,48 +1381,48 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     }
 
     var body = document.getElementById('qsBody');
-    if (body) {
-      body.innerHTML = '';
-      if (on('cameras')) {
-        var cam = camLines();
-        var cb = el('div', 'qs-block');
-        cb.appendChild(sec(T.svc.cameras));
-        if (cam.length) cb.appendChild(mkTable(null, cam));
-        cb.appendChild(priceLine(T.afterVisit));
-        body.appendChild(cb);
-      }
-      if (on('alarm')) {
-        var al = freeLines('alarmQty', 'alarmNote', T.alarmQty, T.alarmNote);
-        var ab = el('div', 'qs-block');
-        ab.appendChild(sec(T.svc.alarm));
-        if (al.length) ab.appendChild(mkTable(null, al));
-        ab.appendChild(priceLine(T.afterVisit));
-        body.appendChild(ab);
-      }
-      if (on('sound')) {
-        var so = freeLines('soundQty', 'soundNote', T.soundQty, T.soundNote);
-        var sb = el('div', 'qs-block');
-        sb.appendChild(sec(T.svc.sound));
-        if (so.length) sb.appendChild(mkTable(null, so));
-        sb.appendChild(priceLine(T.afterVisit));
-        body.appendChild(sb);
-      }
-      if (on('locks')) {
-        var lb = el('div', 'qs-block');
-        body.appendChild(lb);
-        lb.appendChild(sec(T.svc.locks));
-        var c = calc();
-        if (c.doors === 0) {
-          lb.appendChild(mkTable(null, [[T.locksLine, T.noQty]]));
-        } else {
-          var lr = [];
-          if (c.ext) lr.push([T.qtyExt, String(c.ext), money(c.unitExt), money(c.ext * c.unitExt)]);
-          if (c.int) lr.push([T.qtyInt, String(c.int), money(c.unitInt), money(c.int * c.unitInt)]);
-          if (c.install !== null) lr.push([T.installLine + (c.material ? ' (' + c.material + ')' : ''), String(c.doors), money(c.perDoor), money(c.install)]);
-          lr.push([T.travelLine + (c.zoneLabel ? ' — ' + c.zoneLabel : ''), '1', money(c.travel), money(c.travel)]);
-          lb.appendChild(mkTable([T.colItem, T.colQty, T.colUnit, T.colTotal], lr,
-            [T.totalLabel + (c.install === null ? T.withoutInstall : ''), money(c.total)]));
-        }
+    if (!body) return;
+    body.innerHTML = '';
+    if (on('cameras')) {
+      var cam = camLines();
+      var cb = el('div', 'qs-block');
+      cb.appendChild(sec(T.svc.cameras));
+      if (cam.length) cb.appendChild(mkTable(null, cam));
+      cb.appendChild(priceLine(T.afterVisit));
+      body.appendChild(cb);
+    }
+    if (on('alarm')) {
+      var al = freeLines('alarmQty', 'alarmNote', T.alarmQty, T.alarmNote);
+      var ab = el('div', 'qs-block');
+      ab.appendChild(sec(T.svc.alarm));
+      if (al.length) ab.appendChild(mkTable(null, al));
+      ab.appendChild(priceLine(T.afterVisit));
+      body.appendChild(ab);
+    }
+    if (on('sound')) {
+      var so = freeLines('soundQty', 'soundNote', T.soundQty, T.soundNote);
+      var sb = el('div', 'qs-block');
+      sb.appendChild(sec(T.svc.sound));
+      if (so.length) sb.appendChild(mkTable(null, so));
+      sb.appendChild(priceLine(T.afterVisit));
+      body.appendChild(sb);
+    }
+    if (on('locks')) {
+      var lb = el('div', 'qs-block');
+      body.appendChild(lb);
+      lb.appendChild(sec(T.svc.locks));
+      var c = calc();
+      if (c.count === 0) {
+        lb.appendChild(mkTable(null, [[T.locksLine, T.noQty]]));
+      } else {
+        var rows2 = [];
+        c.lines.forEach(function (l, i) {
+          if (!l.done) return;
+          rows2.push([T.lineN + ' ' + (i + 1), l.type, l.mat, String(l.doors), String(l.locks), money(l.lockCost + l.instCost)]);
+        });
+        rows2.push([T.travelLine + (c.zoneLabel ? ' — ' + c.zoneLabel : ''), '', '', '', '', money(c.travel)]);
+        lb.appendChild(mkTable([T.colItem, T.doorType, T.doorMat, T.doorsLbl, T.locksLbl, T.colTotal], rows2,
+          [T.totalLabel, money(c.total)]));
       }
     }
   }
@@ -1368,22 +1453,36 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     });
   }
 
+  var addBtn = document.getElementById('addLine');
+  if (addBtn) addBtn.addEventListener('click', addLine);
+
+  if (linesBox) {
+    linesBox.addEventListener('click', function (e) {
+      var del = e.target.closest ? e.target.closest('.ll-del') : null;
+      if (!del || lineEls().length < 2) return;
+      var line = del.closest('.lockline');
+      if (line) line.parentNode.removeChild(line);
+      renumber();
+      render();
+    });
+  }
+
   form.addEventListener('change', function (e) {
-    if (e.target.name === 'want') {
+    var n = e.target.name || '';
+    if (n === 'want') {
       if (step1Err && wants().length) step1Err.hidden = true;
       syncBlocks();
       render();
+      return;
     }
+    if (n === 'zone' || n.indexOf('ltype') === 0 || n.indexOf('lmat') === 0) render();
   });
   form.addEventListener('input', function (e) {
-    var n = e.target.name;
-    if (n === 'qtyExt' || n === 'qtyInt' || n === 'camOut' || n === 'camIn' || n === 'camPtz') render();
-  });
-  form.addEventListener('change', function (e) {
-    var n = e.target.name;
-    if (n === 'doortype' || n === 'door' || n === 'zone') { syncDefaults(); render(); }
+    var n = e.target.name || '';
+    if (n.indexOf('ldoors') === 0 || n.indexOf('llocks') === 0) render();
   });
 
+  resetLines();
   if (step2) step2.hidden = true;
   syncBlocks();
   render();
