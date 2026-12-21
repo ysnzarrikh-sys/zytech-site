@@ -338,6 +338,55 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .devis .or-call a{font-weight:700}
 .devis .or-call a{white-space:nowrap}
 
+
+/* ---------- devis: quantities and live estimate ---------- */
+.qty-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qty{display:block;margin:0;font-size:.85rem;font-weight:600;color:var(--muted)}
+.qty input{margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:1rem;width:100%;background:#fbfcfe;color:var(--text)}
+.estimate{margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#f7faff}
+.estimate h4{margin:0 0 8px;font-size:.9rem;letter-spacing:.04em;color:var(--brand-dark);text-transform:uppercase}
+.estimate dl{margin:0;display:grid;gap:6px}
+.estimate dl > div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:.95rem}
+.estimate dt{color:var(--muted);margin:0}
+.estimate dd{margin:0;font-weight:700;color:var(--ink);white-space:nowrap}
+.estimate .total{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.estimate .total dt{color:var(--ink);font-weight:700}
+.estimate .total dd{font-size:1.05rem;color:var(--brand-dark)}
+.estimate .fineprint{margin:10px 0 0}
+
+
+/* ---------- quote sheet (screen: hidden, print: the only thing shown) ---------- */
+#quoteSheet{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff !important;padding:0 !important;margin:0 !important}
+  body > *{display:none !important}
+  body > #quoteSheet{
+    display:block !important;position:static;width:100%;
+    color:#000;font-size:11.5pt;line-height:1.5;
+  }
+  #quoteSheet .qs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;border-bottom:1.5pt solid #111;padding-bottom:4mm;margin-bottom:6mm}
+  #quoteSheet .qs-brand{font-size:17pt;font-weight:800;letter-spacing:.01em}
+  #quoteSheet .qs-sub{font-size:10pt;color:#333}
+  #quoteSheet .qs-contact{font-size:9.5pt;text-align:end;color:#222;line-height:1.6}
+  #quoteSheet h1{font-size:15pt;margin:0 0 4mm}
+  #quoteSheet .qs-meta{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 8mm;font-size:10.5pt;margin-bottom:6mm}
+  #quoteSheet .qs-meta b{font-weight:700}
+  #quoteSheet table{width:100%;border-collapse:collapse;font-size:10.5pt}
+  #quoteSheet th,#quoteSheet td{border-bottom:.6pt solid #999;padding:2.6mm 2mm;text-align:start}
+  #quoteSheet thead th{border-bottom:1.2pt solid #111;font-size:9.5pt;text-transform:none}
+  #quoteSheet td.num,#quoteSheet th.num{text-align:end;white-space:nowrap}
+  #quoteSheet tfoot td{border-bottom:0;border-top:1.2pt solid #111;font-weight:800;font-size:12pt;padding-top:3mm}
+  #quoteSheet .qs-note{font-size:9.5pt;color:#222;margin-top:5mm}
+  #quoteSheet .qs-foot{position:fixed;bottom:0;inset-inline:0;border-top:.6pt solid #999;padding-top:2mm;font-size:9pt;color:#333;display:flex;justify-content:space-between;gap:6mm}
+}
+
+
+/* ---------- brand mark ---------- */
+.brandmark{border-radius:7px;flex:0 0 auto}
+#quoteSheet .qs-brandwrap{display:flex;align-items:center;gap:4mm}
+#quoteSheet .qs-logo{width:16mm;height:16mm;object-fit:contain}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308111f'/%3E%3Cpath d='M9 10h14l-9 12h9' stroke='%237fb4ff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
@@ -364,10 +413,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <header class="site-head">
   <div class="wrap head-in">
     <a class="logo" href="./" aria-label="Zytech Solutions — الصفحة الرئيسية">
-      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#08111f"/>
-        <path d="M9 10h14l-9 12h9" stroke="#7fb4ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <img class="brandmark" src="logo.jpg" width="34" height="34" alt="">
       <span>Zytech Solutions<small>أنظمة المراقبة والحماية</small></span>
     </a>
     <div class="head-spacer"></div>
@@ -736,14 +782,39 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             <fieldset>
               <legend>مادة الباب</legend>
               <div class="pills">
-                <label class="pill"><input type="radio" name="door" value="حديد" data-field data-label="مادة الباب"><span>حديد</span></label>
-                <label class="pill"><input type="radio" name="door" value="ألمنيوم" data-field data-label="مادة الباب"><span>ألمنيوم</span></label>
-                <label class="pill"><input type="radio" name="door" value="عود" data-field data-label="مادة الباب"><span>عود</span></label>
+                <label class="pill"><input type="radio" name="door" value="حديد" data-field data-label="مادة الباب" data-price="2000"><span>حديد</span></label>
+                <label class="pill"><input type="radio" name="door" value="ألمنيوم" data-field data-label="مادة الباب" data-price="1800"><span>ألمنيوم</span></label>
+                <label class="pill"><input type="radio" name="door" value="عود" data-field data-label="مادة الباب" data-price="1400"><span>عود</span></label>
               </div>
             </fieldset>
-            <label>تفاصيل قصيرة
+                        <fieldset>
+              <legend>عدد الأقفال (للأقفال الذكية)</legend>
+              <div class="qty-row">
+                <label class="qty"><span>أقفال خارجية</span><input type="number" name="qtyExt" min="0" max="50" step="1" value="0" inputmode="numeric" data-field data-label="عدد الأقفال الخارجية" data-unit="2600"></label>
+                <label class="qty"><span>أقفال داخلية</span><input type="number" name="qtyInt" min="0" max="50" step="1" value="0" inputmode="numeric" data-field data-label="عدد الأقفال الداخلية" data-unit="2400"></label>
+              </div>
+            </fieldset>
+            <label>منطقة التنقل
+              <select name="zone" data-field data-label="منطقة التنقل">
+                <option value="داخل الدار البيضاء" data-price="250">داخل الدار البيضاء (250 درهم)</option>
+                <option value="خارج الدار البيضاء في حدود 150 كلم" data-price="400">خارج الدار البيضاء، في حدود 150 كلم (400 درهم)</option>
+                <option value="أكثر من 150 كلم" data-price="700">أكثر من 150 كلم (700 درهم)</option>
+              </select>
+            </label>
+            <div class="estimate" id="estimate" hidden>
+              <h4>التقدير</h4>
+              <dl>
+                <div><dt>الأقفال</dt><dd id="estLocks">—</dd></div>
+                <div><dt>التركيب</dt><dd id="estInstall">—</dd></div>
+                <div><dt>التنقل</dt><dd id="estTravel">—</dd></div>
+                <div class="total"><dt>المجموع التقديري</dt><dd id="estTotal">—</dd></div>
+              </dl>
+              <p class="fineprint">تقدير أولي على أساس هذه الأسعار، يُؤكَّد بعد معاينة المكان.</p>
+            </div>
+<label>تفاصيل قصيرة
               <textarea name="note" rows="3" data-field data-label="تفاصيل" placeholder="مثلاً: محل صغير، بغيت 4 كاميرات"></textarea>
             </label>
+            <button class="btn btn-ghost btn-block" type="button" id="pdfBtn">تحميل PDF — تقدير مكتوب</button>
             <p class="form-error" id="formError" role="alert" hidden>عمر الاسم والهاتف قبل الإرسال.</p>
             <button class="btn btn-wa btn-block" type="submit">إرسال على واتساب</button>
             <button class="btn btn-ghost btn-block" type="button" id="mailBtn">إرسال بالبريد الإلكتروني</button>
@@ -807,7 +878,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   var d = document;
   d.documentElement.classList.add('js');
 
-  /* mobile menu */
   var btn = d.querySelector('.menu-btn');
   var nav = d.getElementById('mnav');
   if (btn && nav) {
@@ -824,7 +894,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     });
   }
 
-  /* gentle reveal, only where the user allows motion */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var items = d.querySelectorAll('.card, .step');
   if (!reduce && 'IntersectionObserver' in window) {
@@ -880,13 +949,106 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   });
 })();
 
-/* ---------- devis form: compose a WhatsApp or e-mail message ---------- */
+/* ---------- devis: live estimate, WhatsApp / e-mail message, printable quote ---------- */
 (function () {
   var form = document.getElementById('devis');
   if (!form) return;
   var err = document.getElementById('formError');
+  var box = document.getElementById('estimate');
+  var lang = form.getAttribute('data-lang') === 'fr' ? 'fr' : 'ar';
+
+  var TXT = {
+    ar: {
+      cur: 'درهم',
+      noInstall: 'يُحدَّد بعد اختيار مادة الباب',
+      withoutInstall: ' (بدون التركيب)',
+      heading: '— التقدير —',
+      totalLabel: 'المجموع التقديري',
+      note: '(تقدير أولي، يُؤكَّد بعد المعاينة)',
+      locksLine: 'الأقفال',
+      installLine: 'التركيب',
+      travelLine: 'التنقل',
+      extLabel: 'أقفال خارجية',
+      intLabel: 'أقفال داخلية'
+    },
+    fr: {
+      cur: 'DH',
+      noInstall: 'à définir après le choix du matériau',
+      withoutInstall: ' (hors pose)',
+      heading: '— Estimation —',
+      totalLabel: 'Total estimé',
+      note: '(estimation indicative, confirmée après la visite)',
+      locksLine: 'Serrures',
+      installLine: 'Pose',
+      travelLine: 'Déplacement',
+      extLabel: 'Serrures extérieures',
+      intLabel: 'Serrures intérieures'
+    }
+  };
+  var T = TXT[lang];
 
   function field(name) { return form.querySelector('[name="' + name + '"]'); }
+  function num(el) { var v = parseInt(el.value, 10); return isNaN(v) || v < 0 ? 0 : v; }
+  function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ' + T.cur; }
+  function checkedRadio(name) { return form.querySelector('[name="' + name + '"]:checked'); }
+
+  function calc() {
+    var qExt = field('qtyExt'), qInt = field('qtyInt');
+    var ext = num(qExt), int = num(qInt);
+    var unitExt = parseInt(qExt.getAttribute('data-unit'), 10) || 0;
+    var unitInt = parseInt(qInt.getAttribute('data-unit'), 10) || 0;
+    var doors = ext + int;
+    var locks = ext * unitExt + int * unitInt;
+    var material = checkedRadio('door');
+    var perDoor = material ? (parseInt(material.getAttribute('data-price'), 10) || 0) : null;
+    var install = perDoor === null ? null : doors * perDoor;
+    var zoneSel = field('zone');
+    var zoneOpt = zoneSel && zoneSel.options[zoneSel.selectedIndex];
+    var travel = zoneOpt ? (parseInt(zoneOpt.getAttribute('data-price'), 10) || 0) : 0;
+    var total = locks + (install === null ? 0 : install) + travel;
+    return {
+      ext: ext, int: int, doors: doors, locks: locks,
+      unitExt: unitExt, unitInt: unitInt,
+      perDoor: perDoor, install: install,
+      travel: travel, zoneLabel: zoneOpt ? zoneOpt.value : '',
+      total: total, material: material ? material.value : ''
+    };
+  }
+
+  function render() {
+    if (!box) return null;
+    var c = calc();
+    if (c.doors === 0) { box.hidden = true; return c; }
+    box.hidden = false;
+    var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+    set('estLocks', money(c.locks));
+    set('estInstall', c.install === null ? T.noInstall : money(c.install));
+    set('estTravel', money(c.travel));
+    set('estTotal', money(c.total) + (c.install === null ? T.withoutInstall : ''));
+    return c;
+  }
+
+  function syncDefaults() {
+    var ext = field('qtyExt'), int = field('qtyInt');
+    if (!ext || !int) return;
+    if (num(ext) || num(int)) return;
+    var type = checkedRadio('doortype');
+    var v = type ? type.value.toLowerCase() : '';
+    var exterior = v.indexOf('خارج') !== -1 || v.indexOf('ext') !== -1;
+    if (exterior) ext.value = 1; else int.value = 1;
+  }
+
+  form.addEventListener('input', function (e) {
+    if (e.target.name === 'qtyExt' || e.target.name === 'qtyInt' || e.target.name === 'door') render();
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'doortype' || e.target.name === 'service') {
+      syncDefaults();
+      render();
+    }
+  });
+  syncDefaults();
+  render();
 
   function compose() {
     var parts = [];
@@ -897,12 +1059,23 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       var el = fields[i];
       if (el.type === 'radio') {
         if (!el.checked) continue;
+      } else if (el.type === 'number') {
+        if (num(el) === 0) continue;
       } else if (!(el.value || '').trim()) {
         continue;
       }
       var label = el.getAttribute('data-label') || el.name;
-      var value = el.type === 'radio' ? el.value : el.value.trim();
+      var value = el.type === 'radio' ? el.value : (el.type === 'number' ? String(num(el)) : el.value.trim());
       parts.push(label + ': ' + value);
+    }
+    var c = calc();
+    if (c.doors > 0) {
+      parts.push(T.heading);
+      parts.push(T.locksLine + ': ' + money(c.locks));
+      parts.push(T.installLine + ': ' + (c.install === null ? T.noInstall : money(c.install)));
+      parts.push(T.travelLine + ': ' + money(c.travel));
+      parts.push(T.totalLabel + ': ' + money(c.total) + (c.install === null ? T.withoutInstall : ''));
+      parts.push(T.note);
     }
     return parts.join('\n');
   }
@@ -912,6 +1085,51 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     if (err) err.hidden = !!ok;
     if (!ok) (field('name').value.trim() ? field('phone') : field('name')).focus();
     return !!ok;
+  }
+
+  /* printable one-page quote */
+  function buildSheet() {
+    var c = calc();
+    var now = new Date();
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+    set('qsDate', pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear());
+    set('qsName', field('name').value.trim() || '—');
+    set('qsPhone', field('phone').value.trim() || '—');
+    set('qsPlace', field('place').value.trim() || '—');
+
+    var rows = [];
+    if (c.ext > 0) rows.push([T.extLabel, c.ext, money(c.unitExt), money(c.ext * c.unitExt)]);
+    if (c.int > 0) rows.push([T.intLabel, c.int, money(c.unitInt), money(c.int * c.unitInt)]);
+    if (c.install !== null && c.doors > 0) {
+      rows.push([T.installLine + (c.material ? ' (' + c.material + ')' : ''), c.doors, money(c.perDoor), money(c.install)]);
+    }
+    rows.push([T.travelLine + (c.zoneLabel ? ' — ' + c.zoneLabel : ''), '1', money(c.travel), money(c.travel)]);
+
+    var body = document.getElementById('qsLines');
+    if (body) {
+      body.innerHTML = '';
+      rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        [['', r[0]], ['num', r[1]], ['num', r[2]], ['num', r[3]]].forEach(function (cell) {
+          var td = document.createElement('td');
+          if (cell[0]) td.className = cell[0];
+          td.textContent = cell[1];
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+    set('qsTotal', money(c.total) + (c.install === null ? T.withoutInstall : ''));
+  }
+
+  var pdf = document.getElementById('pdfBtn');
+  if (pdf) {
+    pdf.addEventListener('click', function () {
+      if (!valid()) return;
+      buildSheet();
+      window.print();
+    });
   }
 
   form.addEventListener('submit', function (e) {
@@ -924,14 +1142,54 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   if (mail) {
     mail.addEventListener('click', function () {
       if (!valid()) return;
-      var fr = form.getAttribute('data-lang') === 'fr';
-      var subject = fr ? 'Demande de devis — site Zytech' : 'طلب عرض ثمن — موقع Zytech';
+      var subject = lang === 'fr' ? 'Demande de devis — site Zytech' : 'طلب عرض ثمن — موقع Zytech';
       window.location.href = 'mailto:zytechsolutions580@gmail.com?subject=' +
         encodeURIComponent(subject) + '&body=' + encodeURIComponent(compose());
     });
   }
+
+  window.__zytechBuildSheet = buildSheet;
 })();
 
 </script>
+
+<section id="quoteSheet" aria-hidden="true">
+  <div class="qs-head">
+    <div class="qs-brandwrap">
+      <img class="qs-logo" src="logo.jpg" width="64" height="64" alt="">
+      <div>
+      <div class="qs-brand">Zytech Solutions</div>
+      <div class="qs-sub">بيع وتركيب كاميرات المراقبة وأنظمة الحماية والتحكم في الولوج</div>
+    </div>
+    </div>
+    <div class="qs-contact" dir="ltr">
+      +212 698 618 328<br>
+      zytechsolutions580@gmail.com<br>
+      Casablanca, Maroc
+    </div>
+  </div>
+  <h1>تقدير ثمن</h1>
+  <div class="qs-meta">
+    <div>التاريخ: <b id="qsDate"></b></div>
+    <div>الزبون: <b id="qsName"></b></div>
+    <div>الهاتف: <b id="qsPhone" dir="ltr"></b></div>
+    <div>المكان: <b id="qsPlace"></b></div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>البيان</th><th class="num">الكمية</th><th class="num">ثمن الوحدة</th><th class="num">المجموع</th></tr>
+    </thead>
+    <tbody id="qsLines"></tbody>
+    <tfoot>
+      <tr><td colspan="3">المجموع التقديري (تقدير)</td><td class="num" id="qsTotal"></td></tr>
+    </tfoot>
+  </table>
+  <p class="qs-note">هذا تقدير أولي. الثمن النهائي يُؤكَّد بعد معاينة المكان.</p>
+  <div class="qs-foot">
+    <span>ysnzarrikh-sys.github.io/zytech-site</span>
+    <span dir="ltr">+212 698 618 328</span>
+  </div>
+</section>
+
 </body>
 </html>
