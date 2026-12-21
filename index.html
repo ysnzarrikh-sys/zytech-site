@@ -315,11 +315,11 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
 /* ---------- devis form ---------- */
-.devis{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.devis h3{font-size:1.05rem;margin-bottom:.2em}
+.devis{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.devis h3{font-size:1.05rem;margin-bottom:.2em;color:var(--ink)}
 .devis > p.devis-note{font-size:.9rem;color:var(--muted);margin-bottom:16px}
 .devis label{display:block;margin-bottom:12px;font-size:.9rem;font-weight:700;color:var(--ink-2)}
-.devis input[type=text],.devis input[type=tel],.devis select,.devis textarea{
+.devis input[type=text],.devis input[type=tel],.devis input[type=email],.devis input[type=number],.devis select,.devis textarea{
   width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
   font:inherit;font-size:1rem;background:#fbfcfe;color:var(--text);
 }
@@ -388,6 +388,55 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 #quoteSheet .qs-logo{width:16mm;height:16mm;object-fit:contain}
 
 .brandline{font-weight:700;color:var(--ink-2);margin:-4px 0 4px}
+
+/* ---------- devis: two steps, service blocks, request sheet ---------- */
+.step-panel[hidden],.blk[hidden]{display:none}
+.step-label{display:block;font-weight:800;color:var(--ink);margin:0 0 12px;font-size:1rem;line-height:1.35}
+.step-label small{display:block;font-weight:600;color:var(--muted);font-size:.8rem;margin-top:1px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:.85rem;font-weight:800;flex:0 0 auto;vertical-align:-5px;margin-inline-end:8px}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pick{display:grid;grid-template-columns:18px 1fr;gap:0 8px;align-items:start;margin:0;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;cursor:pointer;background:#fbfcfe;font-weight:700;color:var(--ink-2)}
+.pick input{position:static;opacity:1;appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:2px 0 0;border:1.5px solid #b9c6d8;border-radius:5px;background:#fff;flex:0 0 auto;grid-row:1;grid-column:1}
+.pick input:checked{background:var(--brand);border-color:var(--brand);box-shadow:inset 0 0 0 2px #fff}
+.pick-txt{display:block;min-width:0;grid-row:1;grid-column:2}
+.pick-t{display:block;font-size:.88rem;line-height:1.3}
+.pick-s{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin-top:3px}
+.pick:has(input:checked){border-color:var(--brand);background:#eaf2fd}
+.pick:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
+.back-link{display:inline-block;background:none;border:0;padding:0;margin:0 0 12px;color:var(--brand);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.blk{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px;background:#fcfdff}
+.blk h4{margin:0 0 10px;font-size:.98rem;color:var(--ink)}
+.blk .qty input,.blk input[type=number]{margin-top:6px}
+.price-note{margin:2px 0 0;padding:8px 10px;border-radius:8px;background:#eef4fd;color:var(--brand-dark);font-size:.9rem;font-weight:700;text-align:center}
+.hint{font-weight:600;color:var(--muted);font-size:.78rem}
+.cust{border-top:1px dashed var(--line);margin-top:4px;padding-top:14px}
+.cust h4{margin:0 0 10px;font-size:.98rem;color:var(--ink)}
+@media print{
+  #quoteSheet .qs-foot{position:static;margin-top:5mm;border-top:.6pt solid #999;padding-top:2mm}
+  #quoteSheet .qs-sec{font-size:11.5pt;margin:4mm 0 1.5mm;padding-bottom:.8mm;border-bottom:.6pt solid #999}
+  #quoteSheet .qs-price{font-size:9.5pt;font-weight:700;margin:1.5mm 0 2.5mm}
+  #quoteSheet #qsBody table{margin-bottom:0}
+  #quoteSheet th,#quoteSheet td{padding:2mm 2mm}
+  #quoteSheet .qs-meta{margin-bottom:4mm}
+  #quoteSheet .qs-note{margin-top:4mm;margin-bottom:0}
+  #quoteSheet .qs-block{break-inside:avoid;page-break-inside:avoid;margin-bottom:0}
+  #quoteSheet .qs-head{padding-bottom:3mm;margin-bottom:4mm}
+  #quoteSheet h1{font-size:14pt;margin:0 0 3mm}
+  #quoteSheet .qs-sec{font-size:11pt;margin:3mm 0 1.2mm}
+  #quoteSheet .qs-price{margin:1mm 0 2mm}
+  #quoteSheet .qs-note{font-size:8.5pt;margin-top:2.5mm}
+  #quoteSheet .qs-meta{font-size:10pt;gap:.8mm 8mm;margin-bottom:3mm;grid-template-columns:repeat(3,1fr)}
+  #quoteSheet .qs-head{padding-bottom:2.5mm;margin-bottom:3mm}
+  #quoteSheet .qs-sec{margin:2.5mm 0 1mm}
+  #quoteSheet .qs-foot{font-size:8.5pt;margin-top:4mm;padding-top:1.5mm}
+  #quoteSheet .qs-block table td{padding:1.3mm 2mm}
+  #quoteSheet .qs-logo{width:14mm;height:14mm}
+  #quoteSheet thead{display:table-header-group}
+  #quoteSheet .qs-block table td{padding:1.5mm 2mm}
+  #quoteSheet table{font-size:10pt;line-height:1.3}
+  #quoteSheet th,#quoteSheet td{padding:1.6mm 2mm}
+  #quoteSheet .qs-meta{gap:1mm 8mm}
+}
 
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308111f'/%3E%3Cpath d='M9 10h14l-9 12h9' stroke='%237fb4ff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -754,75 +803,179 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div class="contact-grid" style="margin-top:28px">
         <div>
                     <form class="devis" id="devis" novalidate data-title="طلب عرض ثمن — Zytech Solutions" data-lang="ar">
-            <h3>اطلب عرض ثمن</h3>
-            <p class="devis-note">املأ الخانات واضغط الزر: تتكوّن الرسالة تلقائياً وتُفتح لك واتساب.</p>
-            <label>الاسم
-              <input type="text" name="name" data-field data-label="الاسم" autocomplete="name" required>
-            </label>
-            <label>الهاتف
-              <input type="tel" name="phone" data-field data-label="الهاتف" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00" required>
-            </label>
-            <label>الخدمة
-              <select name="service" data-field data-label="الخدمة">
-                <option value="كاميرات المراقبة">كاميرات المراقبة</option>
-                <option value="مسجل وتخزين">مسجل وتخزين</option>
-                <option value="شبكة وكابلاج">شبكة وكابلاج</option>
-                <option value="أقفال ذكية">أقفال ذكية</option>
-                <option value="أنظمة حماية وتحكم في الولوج">أنظمة حماية وتحكم في الولوج</option>
-                <option value="صيانة وتدخل">صيانة وتدخل</option>
-              </select>
-            </label>
-            <label>المكان
-              <input type="text" name="place" data-field data-label="المكان" placeholder="الحي أو المدينة">
-            </label>
-            <fieldset>
-              <legend>للأقفال الذكية: نوع الباب</legend>
-              <div class="pills">
-                <label class="pill"><input type="radio" name="doortype" value="داخلي" data-field data-label="نوع الباب"><span>داخلي</span></label>
-                <label class="pill"><input type="radio" name="doortype" value="خارجي" data-field data-label="نوع الباب"><span>خارجي</span></label>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>مادة الباب</legend>
-              <div class="pills">
-                <label class="pill"><input type="radio" name="door" value="حديد" data-field data-label="مادة الباب" data-price="2000"><span>حديد</span></label>
-                <label class="pill"><input type="radio" name="door" value="ألمنيوم" data-field data-label="مادة الباب" data-price="1800"><span>ألمنيوم</span></label>
-                <label class="pill"><input type="radio" name="door" value="عود" data-field data-label="مادة الباب" data-price="1400"><span>عود</span></label>
-              </div>
-            </fieldset>
-                        <fieldset>
-              <legend>عدد الأقفال (للأقفال الذكية)</legend>
-              <div class="qty-row">
-                <label class="qty"><span>أقفال خارجية</span><input type="number" name="qtyExt" min="0" max="50" step="1" value="0" inputmode="numeric" data-field data-label="عدد الأقفال الخارجية" data-unit="2600"></label>
-                <label class="qty"><span>أقفال داخلية</span><input type="number" name="qtyInt" min="0" max="50" step="1" value="0" inputmode="numeric" data-field data-label="عدد الأقفال الداخلية" data-unit="2400"></label>
-              </div>
-            </fieldset>
-            <label>منطقة التنقل
-              <select name="zone" data-field data-label="منطقة التنقل">
-                <option value="داخل الدار البيضاء" data-price="250">داخل الدار البيضاء (250 درهم)</option>
-                <option value="خارج الدار البيضاء في حدود 150 كلم" data-price="400">خارج الدار البيضاء، في حدود 150 كلم (400 درهم)</option>
-                <option value="أكثر من 150 كلم" data-price="700">أكثر من 150 كلم (700 درهم)</option>
-              </select>
-            </label>
-            <div class="estimate" id="estimate" hidden>
-              <h4>التقدير</h4>
-              <dl>
-                <div><dt>الأقفال</dt><dd id="estLocks">—</dd></div>
-                <div><dt>التركيب</dt><dd id="estInstall">—</dd></div>
-                <div><dt>التنقل</dt><dd id="estTravel">—</dd></div>
-                <div class="total"><dt>المجموع التقديري</dt><dd id="estTotal">—</dd></div>
-              </dl>
-              <p class="fineprint">تقدير أولي على أساس هذه الأسعار، يُؤكَّد بعد معاينة المكان.</p>
-            </div>
-<label>تفاصيل قصيرة
-              <textarea name="note" rows="3" data-field data-label="تفاصيل" placeholder="مثلاً: محل صغير، بغيت 4 كاميرات"></textarea>
-            </label>
-            <button class="btn btn-ghost btn-block" type="button" id="pdfBtn">تحميل PDF — تقدير مكتوب</button>
-            <p class="form-error" id="formError" role="alert" hidden>عمر الاسم والهاتف قبل الإرسال.</p>
-            <button class="btn btn-wa btn-block" type="submit">إرسال على واتساب</button>
-            <button class="btn btn-ghost btn-block" type="button" id="mailBtn">إرسال بالبريد الإلكتروني</button>
-            <p class="or-call">أو اتصل مباشرة: <a href="tel:+212698618328" dir="ltr">+212 698 618 328</a></p>
-          </form>
+  <h3>اطلب عرض ثمن</h3>
+  <p class="devis-note">خطوتان: شنو بغيت تركّب، ومن بعد التفاصيل. تتكوّن الرسالة وحدها وتُفتح لك واتساب.</p>
+
+  <div class="step-panel" id="step1">
+    <p class="step-label"><span class="step-num">1</span> شنو بغيت تركّب؟ <small>(يمكن تختار أكثر من واحد)</small></p>
+    <div class="pick-grid">
+      <label class="pick"><input type="checkbox" name="want" value="كاميرات المراقبة" data-blk="cameras"><span class="pick-txt"><span class="pick-t">كاميرات المراقبة</span><span class="pick-s">كاميرات ومسجل</span></span></label>
+      <label class="pick"><input type="checkbox" name="want" value="سيستيم ألارم" data-blk="alarm"><span class="pick-txt"><span class="pick-t">سيستيم ألارم</span><span class="pick-s">حساسات وسيرينة</span></span></label>
+      <label class="pick"><input type="checkbox" name="want" value="سيستيم صوتي" data-blk="sound"><span class="pick-txt"><span class="pick-t">سيستيم صوتي</span><span class="pick-s">صوت وميكرو</span></span></label>
+      <label class="pick"><input type="checkbox" name="want" value="أقفال ذكية" data-blk="locks"><span class="pick-txt"><span class="pick-t">أقفال ذكية</span><span class="pick-s">بصمة ووجه</span></span></label>
+    </div>
+    <p class="form-error" id="step1Error" role="alert" hidden>ختار على الأقل خدمة واحدة.</p>
+    <button class="btn btn-solid btn-block" type="button" id="nextBtn">التالي: التفاصيل</button>
+  </div>
+
+  <div class="step-panel" id="step2">
+    <p class="step-label"><span class="step-num">2</span> التفاصيل</p>
+    <button type="button" class="back-link" id="backBtn">→ رجوع للاختيار</button>
+
+    <div class="blk" data-blk="cameras">
+      <h4>كاميرات المراقبة</h4>
+      <fieldset>
+        <legend>نوع الكاميرات</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="camType" value="انالوجيك"><span>انالوجيك</span></label>
+          <label class="pill"><input type="radio" name="camType" value="IP (نيميرك)"><span>IP (نيميرك)</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>عدد الكاميرات</legend>
+        <div class="qty-row">
+          <label class="qty"><span>خارجية</span><input type="number" name="camOut" min="0" max="200" step="1" value="0" inputmode="numeric"></label>
+          <label class="qty"><span>داخلية</span><input type="number" name="camIn" min="0" max="200" step="1" value="0" inputmode="numeric"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>حجم الميغا</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="camMp" value="2MP"><span>2MP</span></label>
+          <label class="pill"><input type="radio" name="camMp" value="5MP"><span>5MP</span></label>
+          <label class="pill"><input type="radio" name="camMp" value="6MP"><span>6MP</span></label>
+          <label class="pill"><input type="radio" name="camMp" value="8MP"><span>8MP</span></label>
+        </div>
+      </fieldset>
+      <label>كاميرات PTZ VF <span class="hint">(0 إلا ما كانش)</span>
+        <input type="number" name="camPtz" min="0" max="50" step="1" value="0" inputmode="numeric">
+      </label>
+      <label>DVR / NVR
+        <select name="camRec" dir="ltr" style="text-align:right">
+          <option value="">— اختر —</option>
+          <option value="4 port">4 port</option>
+          <option value="8 port">8 port</option>
+          <option value="16 port">16 port</option>
+          <option value="32 port">32 port</option>
+          <option value="64 port">64 port</option>
+          <option value="128 port">128 port</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>الكابل</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="camCable" value="cat 6"><span>cat 6</span></label>
+          <label class="pill"><input type="radio" name="camCable" value="cat 6a"><span>cat 6a</span></label>
+          <label class="pill"><input type="radio" name="camCable" value="coaxial"><span>coaxial</span></label>
+        </div>
+      </fieldset>
+      <label>الديسك الصلب
+        <select name="camDisk" dir="ltr" style="text-align:right">
+          <option value="">— اختر —</option>
+          <option value="500 Go">500 Go</option>
+          <option value="1 To">1 To</option>
+          <option value="2 To">2 To</option>
+          <option value="4 To">4 To</option>
+          <option value="8 To">8 To</option>
+          <option value="10 To">10 To</option>
+          <option value="12 To">12 To</option>
+        </select>
+      </label>
+      <p class="price-note">الثمن بعد المعاينة</p>
+    </div>
+
+    <div class="blk" data-blk="alarm">
+      <h4>سيستيم ألارم</h4>
+      <label>العدد <span class="hint">(اختياري)</span>
+        <input type="number" name="alarmQty" min="0" max="100" step="1" value="0" inputmode="numeric">
+      </label>
+      <label>شنو بغيت فيه
+        <textarea name="alarmNote" rows="2" placeholder="مثلاً: 3 حساسات حركة، سيرينة خارجية، تحكم بالتيليفون"></textarea>
+      </label>
+      <p class="price-note">الثمن بعد المعاينة</p>
+    </div>
+
+    <div class="blk" data-blk="sound">
+      <h4>سيستيم صوتي</h4>
+      <label>العدد <span class="hint">(اختياري)</span>
+        <input type="number" name="soundQty" min="0" max="100" step="1" value="0" inputmode="numeric">
+      </label>
+      <label>شنو بغيت فيه
+        <textarea name="soundNote" rows="2" placeholder="مثلاً: 4 سبيكرات في السقف، ميكرو، موسيقى في محل"></textarea>
+      </label>
+      <p class="price-note">الثمن بعد المعاينة</p>
+    </div>
+
+    <div class="blk" data-blk="locks">
+      <h4>أقفال ذكية</h4>
+      <fieldset>
+        <legend>نوع الباب</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="doortype" value="داخلي"><span>داخلي</span></label>
+          <label class="pill"><input type="radio" name="doortype" value="خارجي"><span>خارجي</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>مادة الباب</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="door" value="حديد" data-price="2000"><span>حديد</span></label>
+          <label class="pill"><input type="radio" name="door" value="ألمنيوم" data-price="1800"><span>ألمنيوم</span></label>
+          <label class="pill"><input type="radio" name="door" value="عود" data-price="1400"><span>عود</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>عدد الأقفال</legend>
+        <div class="qty-row">
+          <label class="qty"><span>أقفال خارجية</span><input type="number" name="qtyExt" min="0" max="50" step="1" value="0" inputmode="numeric" data-unit="2600"></label>
+          <label class="qty"><span>أقفال داخلية</span><input type="number" name="qtyInt" min="0" max="50" step="1" value="0" inputmode="numeric" data-unit="2400"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>منطقة التنقل</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="zone" value="داخل الدار البيضاء" data-price="250"><span>داخل الدار البيضاء (250 درهم)</span></label>
+          <label class="pill"><input type="radio" name="zone" value="خارج الدار البيضاء في حدود 150 كلم" data-price="400"><span>في حدود 150 كلم (400 درهم)</span></label>
+          <label class="pill"><input type="radio" name="zone" value="أكثر من 150 كلم" data-price="700"><span>أكثر من 150 كلم (700 درهم)</span></label>
+        </div>
+      </fieldset>
+      <div class="estimate" id="estimate" hidden>
+        <h4>التقدير</h4>
+        <dl>
+          <div><dt>الأقفال</dt><dd id="estLocks">—</dd></div>
+          <div><dt>التركيب</dt><dd id="estInstall">—</dd></div>
+          <div><dt>التنقل</dt><dd id="estTravel">—</dd></div>
+          <div class="total"><dt>المجموع التقديري</dt><dd id="estTotal">—</dd></div>
+        </dl>
+        <p class="fineprint">تقدير أولي على أساس هذه الأسعار، يُؤكَّد بعد معاينة المكان.</p>
+      </div>
+    </div>
+
+    <div class="cust">
+      <h4>معلومات الزبون</h4>
+      <label>الاسم <span class="hint">(مطلوب)</span>
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>رقم الهاتف <span class="hint">(مطلوب)</span>
+        <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00" required>
+      </label>
+      <label>اسم الشركة <span class="hint">(اختياري)</span>
+        <input type="text" name="company" autocomplete="organization">
+      </label>
+      <label>الإيميل <span class="hint">(اختياري)</span>
+        <input type="email" name="email" inputmode="email" autocomplete="email">
+      </label>
+      <label>المدينة <span class="hint">(اختياري)</span>
+        <input type="text" name="city" autocomplete="address-level2" placeholder="الدار البيضاء">
+      </label>
+    </div>
+
+    <p class="form-error" id="formError" role="alert" hidden>عمر الاسم والهاتف قبل الإرسال.</p>
+    <button class="btn btn-ghost btn-block" type="button" id="pdfBtn">تحميل PDF — طلب مكتوب</button>
+    <button class="btn btn-wa btn-block" type="submit">إرسال على واتساب</button>
+    <button class="btn btn-ghost btn-block" type="button" id="mailBtn">إرسال بالبريد الإلكتروني</button>
+    <p class="or-call">أو اتصل مباشرة: <a href="tel:+212698618328" dir="ltr">+212 698 618 328</a></p>
+  </div>
+</form>
 
         </div>
 
@@ -952,77 +1105,105 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   });
 })();
 
-/* ---------- devis: live estimate, WhatsApp / e-mail message, printable quote ---------- */
+/* ---------- devis: two steps, service blocks, estimate, WhatsApp / e-mail message, printable request ---------- */
 (function () {
   var form = document.getElementById('devis');
   if (!form) return;
-  var err = document.getElementById('formError');
-  var box = document.getElementById('estimate');
   var lang = form.getAttribute('data-lang') === 'fr' ? 'fr' : 'ar';
+  var step1 = document.getElementById('step1');
+  var step2 = document.getElementById('step2');
+  var step1Err = document.getElementById('step1Error');
+  var err = document.getElementById('formError');
+  var estBox = document.getElementById('estimate');
 
   var TXT = {
     ar: {
       cur: 'درهم',
-      noInstall: 'يُحدَّد بعد اختيار مادة الباب',
-      withoutInstall: ' (بدون التركيب)',
-      heading: '— التقدير —',
-      totalLabel: 'المجموع التقديري',
-      note: '(تقدير أولي، يُؤكَّد بعد المعاينة)',
-      locksLine: 'الأقفال',
-      installLine: 'التركيب',
-      travelLine: 'التنقل',
-      extLabel: 'أقفال خارجية',
-      intLabel: 'أقفال داخلية'
+      servicesHead: '— الخدمات المطلوبة —',
+      svc: { cameras: 'كاميرات المراقبة', alarm: 'سيستيم ألارم', sound: 'سيستيم صوتي', locks: 'أقفال ذكية' },
+      afterVisit: 'بعد المعاينة',
+      noQty: 'الكمية تُحدَّد بعد المعاينة',
+      camType: 'نوع الكاميرات', camOut: 'كاميرات خارجية', camIn: 'كاميرات داخلية', camMp: 'حجم الميغا',
+      camPtz: 'كاميرات PTZ VF', camRec: 'DVR / NVR', camCable: 'الكابل', camDisk: 'الديسك الصلب',
+      alarmQty: 'عدد وحدات الألارم', alarmNote: 'تفاصيل الألارم',
+      soundQty: 'عدد وحدات الصوت', soundNote: 'تفاصيل الصوت',
+      doorType: 'نوع الباب', doorMat: 'مادة الباب', qtyExt: 'أقفال خارجية', qtyInt: 'أقفال داخلية', zone: 'منطقة التنقل',
+      estHead: '— التقدير —', locksLine: 'الأقفال', installLine: 'التركيب', travelLine: 'التنقل',
+      totalLabel: 'المجموع التقديري', estNote: '(تقدير أولي، يُؤكَّد بعد المعاينة)',
+      noInstall: 'يُحدَّد بعد اختيار مادة الباب', withoutInstall: ' (بدون التركيب)',
+      custHead: '— معلومات الزبون —',
+      fName: 'الاسم', fPhone: 'الهاتف', fCompany: 'الشركة', fEmail: 'الإيميل', fCity: 'المدينة',
+      sheetDate: 'التاريخ', sheetName: 'الزبون', sheetCompany: 'الشركة', sheetEmail: 'الإيميل', sheetCity: 'المدينة',
+      colItem: 'البيان', colValue: 'القيمة', colQty: 'الكمية', colUnit: 'ثمن الوحدة', colTotal: 'المجموع', colPrice: 'الثمن'
     },
     fr: {
       cur: 'DH',
-      noInstall: 'à définir après le choix du matériau',
-      withoutInstall: ' (hors pose)',
-      heading: '— Estimation —',
-      totalLabel: 'Total estimé',
-      note: '(estimation indicative, confirmée après la visite)',
-      locksLine: 'Serrures',
-      installLine: 'Pose',
-      travelLine: 'Déplacement',
-      extLabel: 'Serrures extérieures',
-      intLabel: 'Serrures intérieures'
+      servicesHead: '— Prestations demandées —',
+      svc: { cameras: 'Caméras de surveillance', alarm: "Système d'alarme", sound: 'Système sonore', locks: 'Serrures connectées' },
+      afterVisit: 'après visite',
+      noQty: 'quantité à préciser après la visite',
+      camType: 'Type de caméras', camOut: 'Caméras extérieures', camIn: 'Caméras intérieures', camMp: 'Résolution',
+      camPtz: 'Caméras PTZ VF', camRec: 'DVR / NVR', camCable: 'Câble', camDisk: 'Disque dur',
+      alarmQty: "Nombre d'unités d'alarme", alarmNote: "Détails de l'alarme",
+      soundQty: "Nombre d'unités son", soundNote: 'Détails du son',
+      doorType: 'Type de porte', doorMat: 'Matériau', qtyExt: 'Serrures extérieures', qtyInt: 'Serrures intérieures', zone: 'Zone de déplacement',
+      estHead: '— Estimation —', locksLine: 'Serrures', installLine: 'Pose', travelLine: 'Déplacement',
+      totalLabel: 'Total estimé', estNote: '(estimation indicative, confirmée après la visite)',
+      noInstall: 'à définir après le choix du matériau', withoutInstall: ' (hors pose)',
+      custHead: '— Coordonnées —',
+      fName: 'Nom', fPhone: 'Téléphone', fCompany: 'Société', fEmail: 'E-mail', fCity: 'Ville',
+      sheetDate: 'Date', sheetName: 'Client', sheetCompany: 'Société', sheetEmail: 'E-mail', sheetCity: 'Ville',
+      colItem: 'Désignation', colValue: 'Valeur', colQty: 'Qté', colUnit: 'Prix unitaire', colTotal: 'Total', colPrice: 'Prix'
     }
   };
   var T = TXT[lang];
 
   function field(name) { return form.querySelector('[name="' + name + '"]'); }
-  function num(el) { var v = parseInt(el.value, 10); return isNaN(v) || v < 0 ? 0 : v; }
+  function num(el) { if (!el) return 0; var v = parseInt(el.value, 10); return isNaN(v) || v < 0 ? 0 : v; }
+  function val(name) { var el = field(name); return el ? String(el.value || '').trim() : ''; }
+  function radio(name) { var el = form.querySelector('[name="' + name + '"]:checked'); return el ? el.value : ''; }
   function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ' + T.cur; }
-  function checkedRadio(name) { return form.querySelector('[name="' + name + '"]:checked'); }
 
+  function wants() {
+    var out = [];
+    var boxes = form.querySelectorAll('input[name="want"]');
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) out.push(boxes[i].getAttribute('data-blk'));
+    return out;
+  }
+  function on(key) { return wants().indexOf(key) !== -1; }
+
+  function syncBlocks() {
+    var blocks = form.querySelectorAll('.blk');
+    for (var i = 0; i < blocks.length; i++) blocks[i].hidden = !on(blocks[i].getAttribute('data-blk'));
+  }
+
+  /* ---- lock estimate (the only prices we have) ---- */
   function calc() {
     var qExt = field('qtyExt'), qInt = field('qtyInt');
     var ext = num(qExt), int = num(qInt);
-    var unitExt = parseInt(qExt.getAttribute('data-unit'), 10) || 0;
-    var unitInt = parseInt(qInt.getAttribute('data-unit'), 10) || 0;
+    var unitExt = qExt ? (parseInt(qExt.getAttribute('data-unit'), 10) || 0) : 0;
+    var unitInt = qInt ? (parseInt(qInt.getAttribute('data-unit'), 10) || 0) : 0;
     var doors = ext + int;
     var locks = ext * unitExt + int * unitInt;
-    var material = checkedRadio('door');
-    var perDoor = material ? (parseInt(material.getAttribute('data-price'), 10) || 0) : null;
+    var mat = form.querySelector('[name="door"]:checked');
+    var perDoor = mat ? (parseInt(mat.getAttribute('data-price'), 10) || 0) : null;
     var install = perDoor === null ? null : doors * perDoor;
-    var zoneSel = field('zone');
-    var zoneOpt = zoneSel && zoneSel.options[zoneSel.selectedIndex];
-    var travel = zoneOpt ? (parseInt(zoneOpt.getAttribute('data-price'), 10) || 0) : 0;
+    var zoneEl = form.querySelector('[name="zone"]:checked');
+    var travel = zoneEl ? (parseInt(zoneEl.getAttribute('data-price'), 10) || 0) : 0;
     var total = locks + (install === null ? 0 : install) + travel;
     return {
-      ext: ext, int: int, doors: doors, locks: locks,
-      unitExt: unitExt, unitInt: unitInt,
-      perDoor: perDoor, install: install,
-      travel: travel, zoneLabel: zoneOpt ? zoneOpt.value : '',
-      total: total, material: material ? material.value : ''
+      ext: ext, int: int, doors: doors, locks: locks, unitExt: unitExt, unitInt: unitInt,
+      perDoor: perDoor, install: install, travel: travel,
+      zoneLabel: zoneEl ? zoneEl.value : '', total: total,
+      material: mat ? mat.value : '', doorType: radio('doortype')
     };
   }
 
   function render() {
-    if (!box) return null;
+    if (!estBox) return null;
     var c = calc();
-    if (c.doors === 0) { box.hidden = true; return c; }
-    box.hidden = false;
+    if (!on('locks') || c.doors === 0) { estBox.hidden = true; return c; }
+    estBox.hidden = false;
     var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
     set('estLocks', money(c.locks));
     set('estInstall', c.install === null ? T.noInstall : money(c.install));
@@ -1033,98 +1214,256 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
   function syncDefaults() {
     var ext = field('qtyExt'), int = field('qtyInt');
-    if (!ext || !int) return;
+    if (!ext || !int || !on('locks')) return;
     if (num(ext) || num(int)) return;
-    var type = checkedRadio('doortype');
-    var v = type ? type.value.toLowerCase() : '';
-    var exterior = v.indexOf('خارج') !== -1 || v.indexOf('ext') !== -1;
-    if (exterior) ext.value = 1; else int.value = 1;
+    var v = radio('doortype').toLowerCase();
+    if (v.indexOf('خارج') !== -1 || v.indexOf('ext') !== -1) ext.value = 1;
+    else if (v) int.value = 1;
   }
 
-  form.addEventListener('input', function (e) {
-    if (e.target.name === 'qtyExt' || e.target.name === 'qtyInt' || e.target.name === 'door') render();
-  });
-  form.addEventListener('change', function (e) {
-    if (e.target.name === 'doortype' || e.target.name === 'service') {
-      syncDefaults();
-      render();
-    }
-  });
-  syncDefaults();
-  render();
+  /* ---- selection lines ---- */
+  function camLines() {
+    var L = [];
+    if (radio('camType')) L.push([T.camType, radio('camType')]);
+    if (num(field('camOut'))) L.push([T.camOut, String(num(field('camOut')))]);
+    if (num(field('camIn'))) L.push([T.camIn, String(num(field('camIn')))]);
+    if (radio('camMp')) L.push([T.camMp, radio('camMp')]);
+    if (num(field('camPtz'))) L.push([T.camPtz, String(num(field('camPtz')))]);
+    if (val('camRec')) L.push([T.camRec, val('camRec')]);
+    if (radio('camCable')) L.push([T.camCable, radio('camCable')]);
+    if (val('camDisk')) L.push([T.camDisk, val('camDisk')]);
+    return L;
+  }
+  function freeLines(qtyName, noteName, qtyLabel, noteLabel) {
+    var L = [];
+    if (num(field(qtyName))) L.push([qtyLabel, String(num(field(qtyName)))]);
+    if (val(noteName)) L.push([noteLabel, val(noteName)]);
+    return L;
+  }
+  function lockLines() {
+    var c = calc(), L = [];
+    if (c.doorType) L.push([T.doorType, c.doorType]);
+    if (c.material) L.push([T.doorMat, c.material]);
+    if (c.ext) L.push([T.qtyExt, String(c.ext)]);
+    if (c.int) L.push([T.qtyInt, String(c.int)]);
+    if (c.zoneLabel) L.push([T.zone, c.zoneLabel]);
+    return L;
+  }
+  function custLines() {
+    var L = [];
+    if (val('name')) L.push([T.fName, val('name')]);
+    if (val('phone')) L.push([T.fPhone, val('phone')]);
+    if (val('company')) L.push([T.fCompany, val('company')]);
+    if (val('email')) L.push([T.fEmail, val('email')]);
+    if (val('city')) L.push([T.fCity, val('city')]);
+    return L;
+  }
+  function pairsText(rows) { return rows.map(function (r) { return r[0] + ': ' + r[1]; }); }
 
   function compose() {
-    var parts = [];
-    var title = form.getAttribute('data-title');
-    if (title) parts.push(title);
-    var fields = form.querySelectorAll('[data-field]');
-    for (var i = 0; i < fields.length; i++) {
-      var el = fields[i];
-      if (el.type === 'radio') {
-        if (!el.checked) continue;
-      } else if (el.type === 'number') {
-        if (num(el) === 0) continue;
-      } else if (!(el.value || '').trim()) {
-        continue;
+    var w = wants();
+    var out = [form.getAttribute('data-title') || '', '', T.servicesHead];
+    w.forEach(function (k) { out.push('• ' + T.svc[k]); });
+
+    if (on('cameras')) {
+      out.push('', '— ' + T.svc.cameras + ' —');
+      var cam = camLines();
+      if (cam.length) out = out.concat(pairsText(cam));
+      out.push(T.colPrice + ': ' + T.afterVisit);
+    }
+    if (on('alarm')) {
+      out.push('', '— ' + T.svc.alarm + ' —');
+      var al = freeLines('alarmQty', 'alarmNote', T.alarmQty, T.alarmNote);
+      if (al.length) out = out.concat(pairsText(al));
+      out.push(T.colPrice + ': ' + T.afterVisit);
+    }
+    if (on('sound')) {
+      out.push('', '— ' + T.svc.sound + ' —');
+      var so = freeLines('soundQty', 'soundNote', T.soundQty, T.soundNote);
+      if (so.length) out = out.concat(pairsText(so));
+      out.push(T.colPrice + ': ' + T.afterVisit);
+    }
+    if (on('locks')) {
+      out.push('', '— ' + T.svc.locks + ' —');
+      var lk = lockLines();
+      if (lk.length) out = out.concat(pairsText(lk));
+      var c = calc();
+      if (c.doors === 0) {
+        out.push(T.locksLine + ': ' + T.noQty);
+      } else {
+        out.push(T.estHead);
+        out.push(T.locksLine + ': ' + money(c.locks));
+        out.push(T.installLine + ': ' + (c.install === null ? T.noInstall : money(c.install)));
+        out.push(T.travelLine + ': ' + money(c.travel));
+        out.push(T.totalLabel + ': ' + money(c.total) + (c.install === null ? T.withoutInstall : ''));
+        out.push(T.estNote);
       }
-      var label = el.getAttribute('data-label') || el.name;
-      var value = el.type === 'radio' ? el.value : (el.type === 'number' ? String(num(el)) : el.value.trim());
-      parts.push(label + ': ' + value);
     }
-    var c = calc();
-    if (c.doors > 0) {
-      parts.push(T.heading);
-      parts.push(T.locksLine + ': ' + money(c.locks));
-      parts.push(T.installLine + ': ' + (c.install === null ? T.noInstall : money(c.install)));
-      parts.push(T.travelLine + ': ' + money(c.travel));
-      parts.push(T.totalLabel + ': ' + money(c.total) + (c.install === null ? T.withoutInstall : ''));
-      parts.push(T.note);
-    }
-    return parts.join('\n');
+    out.push('', T.custHead);
+    out = out.concat(pairsText(custLines()));
+    return out.join('\n');
   }
 
   function valid() {
-    var ok = field('name').value.trim() && field('phone').value.trim();
+    var ok = val('name') && val('phone');
     if (err) err.hidden = !!ok;
-    if (!ok) (field('name').value.trim() ? field('phone') : field('name')).focus();
+    if (!ok) (val('name') ? field('phone') : field('name')).focus();
     return !!ok;
   }
 
-  /* printable one-page quote */
+  /* ---- printable request sheet ---- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function mkTable(headers, rows, foot) {
+    var t = el('table');
+    var many = !!(headers && headers.length > 2);
+    if (headers) {
+      var th = el('thead'), htr = el('tr');
+      headers.forEach(function (h, i) { htr.appendChild(el('th', i ? 'num' : '', h)); });
+      th.appendChild(htr); t.appendChild(th);
+    }
+    var tb = el('tbody');
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      r.forEach(function (c, i) {
+        var td = el('td', i && many ? 'num' : '', c);
+        if (!many && i === 1) td.setAttribute('dir', 'auto');
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    if (foot) {
+      var tf = el('tfoot'), ftr = el('tr');
+      var td = el('td', '', foot[0]);
+      td.colSpan = headers ? headers.length - 1 : 1;
+      ftr.appendChild(td);
+      ftr.appendChild(el('td', 'num', foot[1]));
+      tf.appendChild(ftr); t.appendChild(tf);
+    }
+    return t;
+  }
+  function sec(title) { return el('h2', 'qs-sec', title); }
+  function priceLine(text) { return el('p', 'qs-price', T.colPrice + ': ' + text); }
+
   function buildSheet() {
-    var c = calc();
     var now = new Date();
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
-    set('qsDate', pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear());
-    set('qsName', field('name').value.trim() || '—');
-    set('qsPhone', field('phone').value.trim() || '—');
-    set('qsPlace', field('place').value.trim() || '—');
-
-    var rows = [];
-    if (c.ext > 0) rows.push([T.extLabel, c.ext, money(c.unitExt), money(c.ext * c.unitExt)]);
-    if (c.int > 0) rows.push([T.intLabel, c.int, money(c.unitInt), money(c.int * c.unitInt)]);
-    if (c.install !== null && c.doors > 0) {
-      rows.push([T.installLine + (c.material ? ' (' + c.material + ')' : ''), c.doors, money(c.perDoor), money(c.install)]);
-    }
-    rows.push([T.travelLine + (c.zoneLabel ? ' — ' + c.zoneLabel : ''), '1', money(c.travel), money(c.travel)]);
-
-    var body = document.getElementById('qsLines');
-    if (body) {
-      body.innerHTML = '';
+    var meta = document.getElementById('qsMeta');
+    if (meta) {
+      meta.innerHTML = '';
+      var rows = [[T.sheetDate, pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear()]];
+      if (val('name')) rows.push([T.sheetName, val('name')]);
+      if (val('phone')) rows.push([T.fPhone, val('phone')]);
+      if (val('company')) rows.push([T.sheetCompany, val('company')]);
+      if (val('email')) rows.push([T.sheetEmail, val('email')]);
+      if (val('city')) rows.push([T.sheetCity, val('city')]);
       rows.forEach(function (r) {
-        var tr = document.createElement('tr');
-        [['', r[0]], ['num', r[1]], ['num', r[2]], ['num', r[3]]].forEach(function (cell) {
-          var td = document.createElement('td');
-          if (cell[0]) td.className = cell[0];
-          td.textContent = cell[1];
-          tr.appendChild(td);
-        });
-        body.appendChild(tr);
+        var d = el('div');
+        d.appendChild(document.createTextNode(r[0] + ': '));
+        var b = el('b', '', r[1]);
+        b.setAttribute('dir', r[0] === T.fPhone ? 'ltr' : 'auto');
+        d.appendChild(b);
+        meta.appendChild(d);
       });
     }
-    set('qsTotal', money(c.total) + (c.install === null ? T.withoutInstall : ''));
+
+    var body = document.getElementById('qsBody');
+    if (body) {
+      body.innerHTML = '';
+      if (on('cameras')) {
+        var cam = camLines();
+        var cb = el('div', 'qs-block');
+        cb.appendChild(sec(T.svc.cameras));
+        if (cam.length) cb.appendChild(mkTable(null, cam));
+        cb.appendChild(priceLine(T.afterVisit));
+        body.appendChild(cb);
+      }
+      if (on('alarm')) {
+        var al = freeLines('alarmQty', 'alarmNote', T.alarmQty, T.alarmNote);
+        var ab = el('div', 'qs-block');
+        ab.appendChild(sec(T.svc.alarm));
+        if (al.length) ab.appendChild(mkTable(null, al));
+        ab.appendChild(priceLine(T.afterVisit));
+        body.appendChild(ab);
+      }
+      if (on('sound')) {
+        var so = freeLines('soundQty', 'soundNote', T.soundQty, T.soundNote);
+        var sb = el('div', 'qs-block');
+        sb.appendChild(sec(T.svc.sound));
+        if (so.length) sb.appendChild(mkTable(null, so));
+        sb.appendChild(priceLine(T.afterVisit));
+        body.appendChild(sb);
+      }
+      if (on('locks')) {
+        var lb = el('div', 'qs-block');
+        body.appendChild(lb);
+        lb.appendChild(sec(T.svc.locks));
+        var c = calc();
+        if (c.doors === 0) {
+          lb.appendChild(mkTable(null, [[T.locksLine, T.noQty]]));
+        } else {
+          var lr = [];
+          if (c.ext) lr.push([T.qtyExt, String(c.ext), money(c.unitExt), money(c.ext * c.unitExt)]);
+          if (c.int) lr.push([T.qtyInt, String(c.int), money(c.unitInt), money(c.int * c.unitInt)]);
+          if (c.install !== null) lr.push([T.installLine + (c.material ? ' (' + c.material + ')' : ''), String(c.doors), money(c.perDoor), money(c.install)]);
+          lr.push([T.travelLine + (c.zoneLabel ? ' — ' + c.zoneLabel : ''), '1', money(c.travel), money(c.travel)]);
+          lb.appendChild(mkTable([T.colItem, T.colQty, T.colUnit, T.colTotal], lr,
+            [T.totalLabel + (c.install === null ? T.withoutInstall : ''), money(c.total)]));
+        }
+      }
+    }
   }
+
+  /* ---- step navigation ---- */
+  function scrollToForm() {
+    var y = form.getBoundingClientRect().top + window.pageYOffset - 70;
+    if (window.scrollTo) { try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); } }
+  }
+  var nextBtn = document.getElementById('nextBtn');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function () {
+      if (!wants().length) { if (step1Err) step1Err.hidden = false; return; }
+      if (step1Err) step1Err.hidden = true;
+      syncBlocks();
+      render();
+      if (step1) step1.hidden = true;
+      if (step2) step2.hidden = false;
+      scrollToForm();
+    });
+  }
+  var backBtn = document.getElementById('backBtn');
+  if (backBtn) {
+    backBtn.addEventListener('click', function () {
+      if (step2) step2.hidden = true;
+      if (step1) step1.hidden = false;
+      scrollToForm();
+    });
+  }
+
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'want') {
+      if (step1Err && wants().length) step1Err.hidden = true;
+      syncBlocks();
+      render();
+    }
+  });
+  form.addEventListener('input', function (e) {
+    var n = e.target.name;
+    if (n === 'qtyExt' || n === 'qtyInt' || n === 'camOut' || n === 'camIn' || n === 'camPtz') render();
+  });
+  form.addEventListener('change', function (e) {
+    var n = e.target.name;
+    if (n === 'doortype' || n === 'door' || n === 'zone') { syncDefaults(); render(); }
+  });
+
+  if (step2) step2.hidden = true;
+  syncBlocks();
+  render();
 
   var pdf = document.getElementById('pdfBtn');
   if (pdf) {
@@ -1152,6 +1491,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   }
 
   window.__zytechBuildSheet = buildSheet;
+  window.__zytechCompose = compose;
 })();
 
 </script>
@@ -1161,9 +1501,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <div class="qs-brandwrap">
       <img class="qs-logo" src="logo.jpg" width="64" height="64" alt="">
       <div>
-      <div class="qs-brand">Zytech Solutions</div>
-      <div class="qs-sub">بيع وتركيب كاميرات المراقبة وأنظمة الحماية والتحكم في الولوج</div>
-    </div>
+        <div class="qs-brand">Zytech Solutions</div>
+        <div class="qs-sub">بيع وتركيب كاميرات المراقبة وأنظمة الحماية والتحكم في الولوج</div>
+      </div>
     </div>
     <div class="qs-contact" dir="ltr">
       +212 698 618 328<br>
@@ -1171,23 +1511,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       Casablanca, Maroc
     </div>
   </div>
-  <h1>تقدير ثمن</h1>
-  <div class="qs-meta">
-    <div>التاريخ: <b id="qsDate"></b></div>
-    <div>الزبون: <b id="qsName"></b></div>
-    <div>الهاتف: <b id="qsPhone" dir="ltr"></b></div>
-    <div>المكان: <b id="qsPlace"></b></div>
-  </div>
-  <table>
-    <thead>
-      <tr><th>البيان</th><th class="num">الكمية</th><th class="num">ثمن الوحدة</th><th class="num">المجموع</th></tr>
-    </thead>
-    <tbody id="qsLines"></tbody>
-    <tfoot>
-      <tr><td colspan="3">المجموع التقديري (تقدير)</td><td class="num" id="qsTotal"></td></tr>
-    </tfoot>
-  </table>
-  <p class="qs-note">هذا تقدير أولي. الثمن النهائي يُؤكَّد بعد معاينة المكان.</p>
+  <h1 id="qsTitle">طلب عرض ثمن</h1>
+  <div class="qs-meta" id="qsMeta"></div>
+  <div id="qsBody"></div>
+  <p class="qs-note" id="qsNote">هذا طلب عرض ثمن. الثمن النهائي يُؤكَّد بعد معاينة المكان، والأثمنة المكتوبة خاصة بالأقفال الذكية.</p>
   <div class="qs-foot">
     <span>ysnzarrikh-sys.github.io/zytech-site</span>
     <span dir="ltr">+212 698 618 328</span>
