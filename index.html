@@ -300,6 +300,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .shot{display:block;border-radius:12px;overflow:hidden;background:#e8eef6;border:1px solid var(--line)}
 .shot img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .3s ease}
 .shot:hover img{transform:scale(1.03)}
+.gallery .shot:last-child:nth-child(odd){grid-column:1/-1}
+.gallery .shot:last-child:nth-child(odd) img{aspect-ratio:16/10}
 
 /* ---------- lightbox ---------- */
 .lightbox{
@@ -459,8 +461,72 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 .qty-row--single{grid-template-columns:1fr}
 
+/* ============ 21 Dec 2026 — browsing and pricing pass ============ */
+
+/* anchors land below the sticky header + chip bar */
+section[id]{scroll-margin-top:118px}
+
+/* ---------- quick section chips (phones and tablets) ---------- */
+.chipbar{position:sticky;top:62px;z-index:45;background:#fff;border-bottom:1px solid var(--line)}
+.chipbar-in{display:flex;gap:8px;overflow-x:auto;padding-block:9px;scrollbar-width:none;-ms-overflow-style:none}
+.chipbar-in::-webkit-scrollbar{display:none}
+.chipbar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;font-size:.8rem;font-weight:700;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.chipbar a:hover{border-color:#b9c6d8;color:var(--brand-dark)}
+
+/* ---------- hero media: a real install photo ---------- */
+.hero-media{position:relative;margin-top:4px}
+.hero-media img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 46px rgba(0,0,0,.38)}
+.hero-tel{margin:12px 0 0;font-size:.88rem;font-weight:600;color:#a9ccff}
+.hero-tel a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.price-badge{position:absolute;inset-inline-start:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(255,255,255,.97);color:var(--ink);border-radius:14px;padding:10px 14px;line-height:1.35;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.price-badge small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.price-badge b{display:block;font-size:1.05rem;color:var(--brand-dark)}
+.price-badge span{display:block;font-size:.78rem;font-weight:600;color:var(--ink-2)}
+
+/* ---------- tariff ---------- */
+.tariff{display:grid;gap:12px;margin-top:22px}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.price-card h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-dark);margin-bottom:8px}
+.price-card table{font-size:.95rem;border-collapse:collapse;width:100%}
+.price-card td{padding:9px 0;vertical-align:middle}
+.price-card tr+tr td{border-top:1px dashed var(--line)}
+.price-card td:last-child{text-align:end;font-weight:800;color:var(--ink);white-space:nowrap;font-size:1.06rem}
+.price-card td:last-child small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+.price-card .pc-note{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.example{margin-top:14px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.example p{font-size:.94rem;color:var(--ink-2);margin:0 0 .6em}
+.example strong{color:var(--ink)}
+.example .btn{margin-top:6px}
+
+/* ---------- scannable bullets in service cards ---------- */
+.bullets{display:grid;gap:5px;margin-top:10px}
+.bullets li{position:relative;padding-inline-start:18px;font-size:.88rem;line-height:1.5;color:var(--muted);font-weight:600}
+.bullets li::before{content:"";position:absolute;inset-inline-start:3px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--brand);opacity:.8}
+.svc-strip{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.svc-strip h3{font-size:.95rem;margin-bottom:10px}
+.svc-strip ul{display:flex;flex-wrap:wrap;gap:8px}
+.svc-strip li{font-size:.85rem;font-weight:700;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+
+@media (min-width:720px){
+  .tariff{grid-template-columns:repeat(3,1fr)}
+  .hero-media img{aspect-ratio:3/4}
+}
+@media (min-width:960px){
+  .chipbar{display:none}
+  .hero-media img{aspect-ratio:auto;max-height:430px;width:100%;object-fit:cover}
+  section[id]{scroll-margin-top:84px}
+  .hero-in{grid-template-columns:1.08fr .92fr;align-items:center;gap:34px;padding-block:60px}
+  .hero-cta{grid-template-columns:auto auto;justify-content:start}
+}
+@media print{
+  .chipbar,.hero-media{display:none}
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308111f'/%3E%3Cpath d='M9 10h14l-9 12h9' stroke='%237fb4ff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Zytech Solutions","description":"بيع وتركيب كاميرات المراقبة وأنظمة الحماية والتحكم في الولوج والأقفال الذكية في الدار البيضاء","url":"https://ysnzarrikh-sys.github.io/zytech-site/","image":"https://ysnzarrikh-sys.github.io/zytech-site/logo.jpg","telephone":"+212698618328","email":"zytechsolutions580@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},"areaServed":"Casablanca","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"},"sameAs":["https://www.facebook.com/zytechsolutions"]}
+</script>
 </head>
 <body>
 
@@ -490,11 +556,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </a>
     <div class="head-spacer"></div>
     <nav class="nav" aria-label="القائمة">
+      <a href="#tarifs">الأثمنة</a>
       <a href="#services">الخدمات</a>
-      <a href="#how">كيف نعمل</a>
-      <a href="#system">النظام</a>
-      <a href="#locks">الأقفال الذكية</a>
       <a href="#work">أعمالنا</a>
+      <a href="#locks">الأقفال</a>
       <a href="#faq">أسئلة</a>
       <a href="#contact">اتصل بنا</a>
     </nav>
@@ -509,18 +574,28 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   </div>
   <div class="mobile-nav" id="mnav">
     <ul>
+      <li><a href="#tarifs">الأثمنة</a></li>
       <li><a href="#services">الخدمات</a></li>
+      <li><a href="#work">أعمالنا</a></li>
+      <li><a href="#locks">الأقفال الذكية</a></li>
       <li><a href="#how">كيف نعمل</a></li>
       <li><a href="#system">مكونات النظام</a></li>
-      <li><a href="#criteria">معايير الاختيار</a></li>
-      <li><a href="#locks">الأقفال الذكية</a></li>
-      <li><a href="#work">أعمالنا</a></li>
       <li><a href="#faq">أسئلة متكررة</a></li>
       <li><a href="#contact">اتصل بنا</a></li>
       <li><a href="fr.html" hreflang="fr" lang="fr">Version française</a></li>
     </ul>
   </div>
 </header>
+
+<div class="chipbar" aria-label="تنقل سريع">
+  <div class="wrap chipbar-in">
+    <a href="#tarifs">الأثمنة</a>
+    <a href="#services">الخدمات</a>
+    <a href="#work">أعمالنا</a>
+    <a href="#locks">الأقفال</a>
+    <a href="#devis">عرض ثمن</a>
+  </div>
+</div>
 
 <main id="main">
 
@@ -530,68 +605,70 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div>
         <span class="eyebrow">الدار البيضاء · بيع وتركيب وصيانة</span>
         <h1>كاميرات المراقبة<br>وأنظمة الحماية<span class="h1-sub">من المعاينة إلى الصيانة</span></h1>
-        <p>نركّب كاميرات المراقبة والمسجلات والشبكات، وأنظمة الحماية والتحكم في الولوج، للمنازل والمحلات والمكاتب. نساعدك على اختيار النظام المناسب لمكانك، ثم نتولى التركيب والضبط والصيانة.</p>
+        <p>كاميرات و مسجلات و شبكات، و أنظمة حماية و تحكم في الولوج، للمنازل و المحلات و المكاتب. من المعاينة إلى التركيب و الضبط و الصيانة.</p>
         <div class="hero-cta">
           <a class="btn btn-wa" href="https://wa.me/212698618328?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%B1%D8%AC%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%B9%D9%86%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.9-5.2c-.5-.9-.8-1.8-.7-2.6 0-.6.6-1.5 1.1-1.7.3-.1.6 0 .8.4l.8 1.7c.1.3 0 .5-.2.7l-.4.5c-.1.2-.2.4 0 .7.5.9 1.4 1.8 2.5 2.3.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.3.2.4.5.3.8Z"/></svg>
             اطلب معاينة على واتساب
           </a>
-          <a class="btn btn-call" href="tel:+212698618328">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-            اتصل: <bdi dir="ltr">+212 698 618 328</bdi>
-          </a>
+          <a class="btn btn-call" href="#tarifs">شوف الأثمنة</a>
         </div>
-        <ul class="hero-facts">
-          <li>معاينة المكان قبل الاختيار</li>
-          <li>تركيب وضبط</li>
-          <li>مشاهدة من الهاتف</li>
-          <li>صيانة بعد التركيب</li>
-        </ul>
+        <p class="hero-tel">ولا عيّط مباشرة: <a href="tel:+212698618328" dir="ltr">+212 698 618 328</a></p>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 480 380" role="presentation">
-          <defs>
-            <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#16324f"/><stop offset="1" stop-color="#0b1725"/>
-            </linearGradient>
-            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#7fb4ff" stop-opacity=".28"/><stop offset="1" stop-color="#7fb4ff" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <!-- monitor -->
-          <rect x="40" y="60" width="330" height="215" rx="16" fill="url(#scr)" stroke="#2b4a6e" stroke-width="2"/>
-          <!-- four feeds -->
-          <g stroke="#3a5f88" stroke-width="1.5" fill="none">
-            <rect x="58" y="78" width="142" height="82" rx="8"/>
-            <rect x="212" y="78" width="142" height="82" rx="8"/>
-            <rect x="58" y="172" width="142" height="82" rx="8"/>
-            <rect x="212" y="172" width="142" height="82" rx="8"/>
-          </g>
-          <g fill="#7fb4ff" opacity=".9">
-            <circle cx="74" cy="94" r="3.5"/><circle cx="228" cy="94" r="3.5"/>
-            <circle cx="74" cy="188" r="3.5"/><circle cx="228" cy="188" r="3.5"/>
-          </g>
-          <g stroke="#5f8fbf" stroke-width="1.4" opacity=".55" fill="none">
-            <path d="M96 140l24-22 24 22M120 140v-14"/>
-            <path d="M250 140l24-22 24 22M274 140v-14"/>
-            <path d="M96 234l24-22 24 22M120 234v-14"/>
-            <path d="M250 234l24-22 24 22M274 234v-14"/>
-          </g>
-          <!-- stand -->
-          <path d="M180 275h50l10 30h-70z" fill="#1b3350"/>
-          <rect x="150" y="303" width="110" height="9" rx="4.5" fill="#22405f"/>
-          <!-- camera -->
-          <g transform="translate(330 190)">
-            <rect x="0" y="0" width="112" height="52" rx="12" fill="#1d3a5c" stroke="#3a6d9f" stroke-width="2"/>
-            <circle cx="92" cy="26" r="16" fill="#0a1420" stroke="#5f97cf" stroke-width="2"/>
-            <circle cx="92" cy="26" r="7" fill="#7fb4ff" opacity=".85"/>
-            <rect x="14" y="-14" width="44" height="16" rx="8" fill="#22496f"/>
-          </g>
-          <circle cx="392" cy="216" r="46" fill="url(#glass)"/>
-          <path d="M368 216h48" stroke="#7fb4ff" stroke-width="1.5" opacity=".5"/>
-        </svg>
+      <div class="hero-media">
+        <img src="realisation-1.jpg" width="874" height="1000" fetchpriority="high" decoding="async" alt="قفل ذكي مركّب على باب خارجي، من تركيباتنا في الدار البيضاء">
+        <div class="price-badge">
+          <small>الأثمنة مكتوبة</small>
+          <b>3,800 درهم</b>
+          <span>باب داخلي عود: قفل + تركيب</span>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= TARIFS ================= -->
+  <section class="section section--soft" id="tarifs">
+    <div class="wrap">
+      <span class="eyebrow">الأثمنة مكتوبة</span>
+      <h2>ثمن الأقفال الذكية، قبل ما تعيّط</h2>
+      <p class="lead">كل باب قفل واحد، و الثمن كيتحسب بالباب: القفل من جهة و التركيب من جهة، و التنقل مرة وحدة فالأخير.</p>
+
+      <div class="tariff">
+        <div class="price-card">
+          <h3>ثمن القفل</h3>
+          <table>
+            <tr><td>باب خارجي</td><td>2,600 درهم <small>للباب</small></td></tr>
+            <tr><td>باب داخلي</td><td>2,400 درهم <small>للباب</small></td></tr>
+          </table>
+          <p class="pc-note">قفل ذكي <strong>WD Link</strong>، قفل واحد لكل باب.</p>
+        </div>
+        <div class="price-card">
+          <h3>ثمن التركيب</h3>
+          <table>
+            <tr><td>باب حديد</td><td>2,000 درهم <small>للباب</small></td></tr>
+            <tr><td>باب ألمنيوم</td><td>1,800 درهم <small>للباب</small></td></tr>
+            <tr><td>باب عود</td><td>1,400 درهم <small>للباب</small></td></tr>
+          </table>
+          <p class="pc-note">تركيب و ضبط كل طرق الفتح قبل ما نغادرو.</p>
+        </div>
+        <div class="price-card">
+          <h3>التنقل</h3>
+          <table>
+            <tr><td>داخل الدار البيضاء</td><td>250 درهم</td></tr>
+            <tr><td>في حدود 150 كلم</td><td>400 درهم</td></tr>
+            <tr><td>أكثر من 150 كلم</td><td>700 درهم</td></tr>
+          </table>
+          <p class="pc-note">كيتحسب مرة وحدة، ماشي مع كل باب.</p>
+        </div>
+      </div>
+
+      <div class="example">
+        <p><strong>مثال:</strong> باب خارجي حديد فيه 2 أبواب = 2 × (2,600 + 2,000) = <strong>9,200 درهم</strong> · باب داخلي عود = <strong>3,800 درهم</strong> · التنقل داخل الدار البيضاء 250 · <strong>المجموع 13,250 درهم</strong>.</p>
+        <a class="btn btn-solid" href="#devis">حسب ثمن الباب ديالك</a>
+      </div>
+
+      <p class="fineprint">الكاميرات، الألارم و الصوت: الثمن كيتحدد بعد المعاينة، حسب عدد الكاميرات و نوع المسجل و طول الكابلاج. الأثمنة المكتوبة فوق خاصة بالأقفال الذكية.</p>
     </div>
   </section>
 
@@ -599,46 +676,62 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <section class="section" id="services">
     <div class="wrap">
       <span class="eyebrow">ما نبيعة ونركبه</span>
-      <h2>خدماتنا</h2>
-      <p class="lead">كل ما يتعلق بأنظمة المراقبة والحماية في مكان واحد: المعدات، التركيب، الضبط، والوصول من الهاتف.</p>
+      <h2>أربع خدمات، و كل واحدة واضحة</h2>
+      <p class="lead">هذا هو اللي كنبيعو و كنركبو. الثمن مكتوب للأقفال، و الباقي كيتحدد بعد المعاينة.</p>
 
-      <div class="grid cards" style="margin-top:28px">
+      <div class="grid cards" style="margin-top:26px">
         <article class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12a2 2 0 0 1 2 2v1H5a2 2 0 0 1-2-2V7Z"/><circle cx="19" cy="10" r="2.4"/><path d="M9 10v6M6 16h6"/></svg></div>
           <h3>كاميرات المراقبة</h3>
-          <p>كاميرات داخلية وخارجية، بدقة عالية ورؤية ليلية، موزعة لتغطية المداخل والممرات ونقاط البيع دون زوايا ميتة.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="17" r="1"/></svg></div>
-          <h3>المسجلات والتخزين</h3>
-          <p>أجهزة تسجيل وأقراص تخزين تُختار على حساب عدد الكاميرات ومدة التسجيل التي تحتاجها فعلاً، لا أكثر ولا أقل.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="16" width="18" height="5" rx="1.5"/><path d="M7 16v-6h2v6M11 16V6h2v10M16 16V9h2v7"/><circle cx="8" cy="8" r="1.2"/><circle cx="12" cy="4" r="1.2"/><circle cx="17" cy="6.5" r="1.2"/></svg></div>
-          <h3>الشبكة والكابلاج</h3>
-          <p>كابلاج منظم، سويتشات، وربط الكاميرات بالشبكة بشكل صحيح، لأن أغلب الأعطال تبدأ من الشبكة لا من الكاميرا.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 19h2"/><path d="M9.5 6.5h5v5h-5z"/></svg></div>
-          <h3>المشاهدة عن بعد</h3>
-          <p>ضبط التطبيق على هاتفك لمشاهدة الكاميرات من أي مكان، مع حساب خاص بك وضبط من يملك الولوج.</p>
+          <p>كاميرات و مسجل، كيختارو على حساب المكان ماشي على حساب العلبة.</p>
+          <ul class="bullets">
+            <li>كاميرات داخلية و خارجية</li>
+            <li>دقة عالية و رؤية ليلية</li>
+            <li>تغطية المداخل و الممرات بلا زوايا ميتة</li>
+            <li>مسجل و قرص على حساب مدة التسجيل</li>
+          </ul>
         </article>
         <article class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3.5v5.2c0 5-3.4 8.4-8 9.8-4.6-1.4-8-4.8-8-9.8V6.5L12 3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>أنظمة الحماية والتحكم في الولوج</h3>
-          <p>أنظمة حماية والتحكم في الدخول والخروج، متناسقة مع كاميرات المراقبة في نظام واحد.</p>
+          <h3>سيستيم ألارم</h3>
+          <p>حساسات و سيرينة، باش تعرف باللي كاين حتى إلا ما كنتيش فالمكان.</p>
+          <ul class="bullets">
+            <li>حساسات حركة و سيرينة</li>
+            <li>تحكم و إشعار على التيليفون</li>
+            <li>كيتكامل مع الكاميرات فسيستيم واحد</li>
+          </ul>
         </article>
         <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 1 0 5 5L21 21l-9.7-9.7Z"/><path d="M6 3v4M4 5h4"/></svg></div>
-          <h3>الصيانة والتدخل</h3>
-          <p>تنظيف وضبط المعدات، إصلاح الأعطال، واستبدال ما توقف عن العمل، ليبقى النظام صالحاً للاستعمال.</p>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg></div>
+          <h3>سيستيم صوتي</h3>
+          <p>صوت للمحل، للقاعة، و للإعلانات: سبيكرات، ميكرو، و توزيع مضبوط.</p>
+          <ul class="bullets">
+            <li>سبيكرات فالسقف ولا فالحائط</li>
+            <li>ميكرو و تحكم فالصوت</li>
+            <li>موسيقى و إعلانات للمحلات</li>
+          </ul>
         </article>
         <article class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/><path d="M12 16.9V18.5"/></svg></div>
-          <h3>الأقفال الذكية</h3>
-          <p>بيع وتركيب أقفال ذكية على الأبواب: فتح بالوجه أو البصمة أو الرمز أو البطاقة، مع مفتاح احتياطي.</p>
+          <h3>أقفال ذكية</h3>
+          <p>قفل واحد لكل باب، بثمن مكتوب: <a href="#tarifs">شوف الأثمنة</a>.</p>
+          <ul class="bullets">
+            <li>فتح بالوجه، بالبصمة، بالرمز ولا بالبطاقة</li>
+            <li>مفتاح تقليدي احتياطي</li>
+            <li>تركيب على أبواب خشبية و معدنية</li>
+          </ul>
         </article>
+      </div>
 
+      <div class="svc-strip">
+        <h3>و كنديرو حتى:</h3>
+        <ul>
+          <li>المسجلات و التخزين</li>
+          <li>الشبكة و الكابلاج</li>
+          <li>المشاهدة من الهاتف</li>
+          <li>التحكم في الولوج</li>
+          <li>الصيانة و التدخل</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -800,7 +893,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         </details>
         <details>
           <summary>كم الثمن؟</summary>
-          <div class="faq-body">لا نبيع «باك» جاهزاً قبل رؤية المكان. الثمن يتحدد بعدد الكاميرات ونوعها، ونوع المسجل وسعة التخزين، وطول الكابلاج. العرض يكون واضحاً: المعدات من جهة، والتركيب من جهة أخرى.</div>
+          <div class="faq-body">لا نبيع «باك» جاهزاً قبل رؤية المكان. الكاميرات و الألارم: الثمن يتحدد بعدد الكاميرات ونوعها، ونوع المسجل وسعة التخزين، وطول الكابلاج. أما الأقفال الذكية، فالثمن مكتوب فوق فقسم الأثمنة.</div>
         </details>
         <details>
           <summary>هل هناك صيانة بعد التركيب؟</summary>

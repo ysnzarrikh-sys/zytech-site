@@ -300,6 +300,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .shot{display:block;border-radius:12px;overflow:hidden;background:#e8eef6;border:1px solid var(--line)}
 .shot img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .3s ease}
 .shot:hover img{transform:scale(1.03)}
+.gallery .shot:last-child:nth-child(odd){grid-column:1/-1}
+.gallery .shot:last-child:nth-child(odd) img{aspect-ratio:16/10}
 
 /* ---------- lightbox ---------- */
 .lightbox{
@@ -459,8 +461,72 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 .qty-row--single{grid-template-columns:1fr}
 
+/* ============ 21 Dec 2026 — browsing and pricing pass ============ */
+
+/* anchors land below the sticky header + chip bar */
+section[id]{scroll-margin-top:118px}
+
+/* ---------- quick section chips (phones and tablets) ---------- */
+.chipbar{position:sticky;top:62px;z-index:45;background:#fff;border-bottom:1px solid var(--line)}
+.chipbar-in{display:flex;gap:8px;overflow-x:auto;padding-block:9px;scrollbar-width:none;-ms-overflow-style:none}
+.chipbar-in::-webkit-scrollbar{display:none}
+.chipbar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;font-size:.8rem;font-weight:700;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.chipbar a:hover{border-color:#b9c6d8;color:var(--brand-dark)}
+
+/* ---------- hero media: a real install photo ---------- */
+.hero-media{position:relative;margin-top:4px}
+.hero-media img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 46px rgba(0,0,0,.38)}
+.hero-tel{margin:12px 0 0;font-size:.88rem;font-weight:600;color:#a9ccff}
+.hero-tel a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.price-badge{position:absolute;inset-inline-start:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(255,255,255,.97);color:var(--ink);border-radius:14px;padding:10px 14px;line-height:1.35;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.price-badge small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.price-badge b{display:block;font-size:1.05rem;color:var(--brand-dark)}
+.price-badge span{display:block;font-size:.78rem;font-weight:600;color:var(--ink-2)}
+
+/* ---------- tariff ---------- */
+.tariff{display:grid;gap:12px;margin-top:22px}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.price-card h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-dark);margin-bottom:8px}
+.price-card table{font-size:.95rem;border-collapse:collapse;width:100%}
+.price-card td{padding:9px 0;vertical-align:middle}
+.price-card tr+tr td{border-top:1px dashed var(--line)}
+.price-card td:last-child{text-align:end;font-weight:800;color:var(--ink);white-space:nowrap;font-size:1.06rem}
+.price-card td:last-child small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+.price-card .pc-note{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.example{margin-top:14px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.example p{font-size:.94rem;color:var(--ink-2);margin:0 0 .6em}
+.example strong{color:var(--ink)}
+.example .btn{margin-top:6px}
+
+/* ---------- scannable bullets in service cards ---------- */
+.bullets{display:grid;gap:5px;margin-top:10px}
+.bullets li{position:relative;padding-inline-start:18px;font-size:.88rem;line-height:1.5;color:var(--muted);font-weight:600}
+.bullets li::before{content:"";position:absolute;inset-inline-start:3px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--brand);opacity:.8}
+.svc-strip{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.svc-strip h3{font-size:.95rem;margin-bottom:10px}
+.svc-strip ul{display:flex;flex-wrap:wrap;gap:8px}
+.svc-strip li{font-size:.85rem;font-weight:700;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+
+@media (min-width:720px){
+  .tariff{grid-template-columns:repeat(3,1fr)}
+  .hero-media img{aspect-ratio:3/4}
+}
+@media (min-width:960px){
+  .chipbar{display:none}
+  .hero-media img{aspect-ratio:auto;max-height:430px;width:100%;object-fit:cover}
+  section[id]{scroll-margin-top:84px}
+  .hero-in{grid-template-columns:1.08fr .92fr;align-items:center;gap:34px;padding-block:60px}
+  .hero-cta{grid-template-columns:auto auto;justify-content:start}
+}
+@media print{
+  .chipbar,.hero-media{display:none}
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308111f'/%3E%3Cpath d='M9 10h14l-9 12h9' stroke='%237fb4ff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Zytech Solutions","description":"Vente et installation de caméras de surveillance, systèmes de sécurité, contrôle d'accès et serrures connectées à Casablanca","url":"https://ysnzarrikh-sys.github.io/zytech-site/fr.html","image":"https://ysnzarrikh-sys.github.io/zytech-site/logo.jpg","telephone":"+212698618328","email":"zytechsolutions580@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},"areaServed":"Casablanca","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"},"sameAs":["https://www.facebook.com/zytechsolutions"]}
+</script>
 </head>
 <body>
 
@@ -476,11 +542,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </a>
     <div class="head-spacer"></div>
     <nav class="nav" aria-label="Menu">
+      <a href="#tarifs">Tarifs</a>
       <a href="#services">Services</a>
-      <a href="#how">Méthode</a>
-      <a href="#system">Le système</a>
-      <a href="#locks">Serrures</a>
       <a href="#work">Réalisations</a>
+      <a href="#locks">Serrures</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -495,18 +560,28 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   </div>
   <div class="mobile-nav" id="mnav">
     <ul>
+      <li><a href="#tarifs">Tarifs</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#work">Réalisations</a></li>
+      <li><a href="#locks">Serrures connectées</a></li>
       <li><a href="#how">Méthode</a></li>
       <li><a href="#system">Composants du système</a></li>
-      <li><a href="#criteria">Critères de choix</a></li>
-      <li><a href="#locks">Serrures connectées</a></li>
-      <li><a href="#work">Réalisations</a></li>
       <li><a href="#faq">Questions fréquentes</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="index.html" hreflang="ar" lang="ar">النسخة العربية</a></li>
     </ul>
   </div>
 </header>
+
+<div class="chipbar" aria-label="Navigation rapide">
+  <div class="wrap chipbar-in">
+    <a href="#tarifs">Tarifs</a>
+    <a href="#services">Services</a>
+    <a href="#work">Réalisations</a>
+    <a href="#locks">Serrures</a>
+    <a href="#devis">Devis</a>
+  </div>
+</div>
 
 <main id="main">
 
@@ -515,110 +590,133 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div>
         <span class="eyebrow">Casablanca · Vente, installation et maintenance</span>
         <h1>Caméras de surveillance<br>et systèmes de sécurité<span class="h1-sub">de la visite technique à la maintenance</span></h1>
-        <p>Nous installons caméras de surveillance, enregistreurs, réseaux, systèmes de sécurité et contrôle d'accès, pour les maisons, commerces et bureaux. Nous vous aidons à choisir le système adapté à votre local, puis nous assurons l'installation, le réglage et la maintenance.</p>
+        <p>Caméras, enregistreurs et réseaux, systèmes de sécurité et contrôle d'accès, pour les maisons, commerces et bureaux. De la visite à la pose, au réglage et à la maintenance.</p>
         <div class="hero-cta">
           <a class="btn btn-wa" href="https://wa.me/212698618328?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20l%27installation%20de%20cam%C3%A9ras%20de%20surveillance" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-5.9-5.2c-.5-.9-.8-1.8-.7-2.6 0-.6.6-1.5 1.1-1.7.3-.1.6 0 .8.4l.8 1.7c.1.3 0 .5-.2.7l-.4.5c-.1.2-.2.4 0 .7.5.9 1.4 1.8 2.5 2.3.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.3.2.4.5.3.8Z"/></svg>
             Demander une visite sur WhatsApp
           </a>
-          <a class="btn btn-call" href="tel:+212698618328">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-            Appeler : +212 698 618 328
-          </a>
+          <a class="btn btn-call" href="#tarifs">Voir les tarifs</a>
         </div>
-        <ul class="hero-facts">
-          <li>Visite technique avant le choix</li>
-          <li>Installation et réglage</li>
-          <li>Visionnage depuis le téléphone</li>
-          <li>Maintenance après installation</li>
-        </ul>
+        <p class="hero-tel">Ou appelez directement : <a href="tel:+212698618328" dir="ltr">+212 698 618 328</a></p>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 480 380" role="presentation">
-          <defs>
-            <linearGradient id="scrf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#16324f"/><stop offset="1" stop-color="#0b1725"/>
-            </linearGradient>
-            <linearGradient id="glassf" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#7fb4ff" stop-opacity=".28"/><stop offset="1" stop-color="#7fb4ff" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <rect x="40" y="60" width="330" height="215" rx="16" fill="url(#scrf)" stroke="#2b4a6e" stroke-width="2"/>
-          <g stroke="#3a5f88" stroke-width="1.5" fill="none">
-            <rect x="58" y="78" width="142" height="82" rx="8"/>
-            <rect x="212" y="78" width="142" height="82" rx="8"/>
-            <rect x="58" y="172" width="142" height="82" rx="8"/>
-            <rect x="212" y="172" width="142" height="82" rx="8"/>
-          </g>
-          <g fill="#7fb4ff" opacity=".9">
-            <circle cx="74" cy="94" r="3.5"/><circle cx="228" cy="94" r="3.5"/>
-            <circle cx="74" cy="188" r="3.5"/><circle cx="228" cy="188" r="3.5"/>
-          </g>
-          <g stroke="#5f8fbf" stroke-width="1.4" opacity=".55" fill="none">
-            <path d="M96 140l24-22 24 22M120 140v-14"/>
-            <path d="M250 140l24-22 24 22M274 140v-14"/>
-            <path d="M96 234l24-22 24 22M120 234v-14"/>
-            <path d="M250 234l24-22 24 22M274 234v-14"/>
-          </g>
-          <path d="M180 275h50l10 30h-70z" fill="#1b3350"/>
-          <rect x="150" y="303" width="110" height="9" rx="4.5" fill="#22405f"/>
-          <g transform="translate(330 190)">
-            <rect x="0" y="0" width="112" height="52" rx="12" fill="#1d3a5c" stroke="#3a6d9f" stroke-width="2"/>
-            <circle cx="92" cy="26" r="16" fill="#0a1420" stroke="#5f97cf" stroke-width="2"/>
-            <circle cx="92" cy="26" r="7" fill="#7fb4ff" opacity=".85"/>
-            <rect x="14" y="-14" width="44" height="16" rx="8" fill="#22496f"/>
-          </g>
-          <circle cx="392" cy="216" r="46" fill="url(#glassf)"/>
-          <path d="M368 216h48" stroke="#7fb4ff" stroke-width="1.5" opacity=".5"/>
-        </svg>
+      <div class="hero-media">
+        <img src="realisation-1.jpg" width="874" height="1000" fetchpriority="high" decoding="async" alt="Serrure connectée posée sur une porte extérieure, une de nos poses à Casablanca">
+        <div class="price-badge">
+          <small>Prix affichés</small>
+          <b>3 800 DH</b>
+          <span>Porte intérieure bois : serrure + pose</span>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ================= TARIFS ================= -->
+  <section class="section section--soft" id="tarifs">
+    <div class="wrap">
+      <span class="eyebrow">Prix affichés</span>
+      <h2>Le prix des serrures connectées, avant d'appeler</h2>
+      <p class="lead">Une serrure par porte, et le prix se calcule par porte : la serrure d'un côté, la pose de l'autre, et le déplacement une seule fois à la fin.</p>
+
+      <div class="tariff">
+        <div class="price-card">
+          <h3>Prix de la serrure</h3>
+          <table>
+            <tr><td>Porte extérieure</td><td>2 600 DH <small>par porte</small></td></tr>
+            <tr><td>Porte intérieure</td><td>2 400 DH <small>par porte</small></td></tr>
+          </table>
+          <p class="pc-note">Serrure connectée <strong>WD Link</strong>, une serrure par porte.</p>
+        </div>
+        <div class="price-card">
+          <h3>Prix de la pose</h3>
+          <table>
+            <tr><td>Porte en fer</td><td>2 000 DH <small>par porte</small></td></tr>
+            <tr><td>Porte en aluminium</td><td>1 800 DH <small>par porte</small></td></tr>
+            <tr><td>Porte en bois</td><td>1 400 DH <small>par porte</small></td></tr>
+          </table>
+          <p class="pc-note">Pose et réglage de chaque mode d'ouverture avant de partir.</p>
+        </div>
+        <div class="price-card">
+          <h3>Déplacement</h3>
+          <table>
+            <tr><td>Casablanca</td><td>250 DH</td></tr>
+            <tr><td>Jusqu'à 150 km</td><td>400 DH</td></tr>
+            <tr><td>Plus de 150 km</td><td>700 DH</td></tr>
+          </table>
+          <p class="pc-note">Compté une seule fois, pas par porte.</p>
+        </div>
+      </div>
+
+      <div class="example">
+        <p><strong>Exemple :</strong> porte extérieure en fer à 2 portes = 2 × (2 600 + 2 000) = <strong>9 200 DH</strong> · porte intérieure en bois = <strong>3 800 DH</strong> · déplacement à Casablanca 250 · <strong>total 13 250 DH</strong>.</p>
+        <a class="btn btn-solid" href="#devis">Calculez le prix de votre porte</a>
+      </div>
+
+      <p class="fineprint">Caméras, alarme et son : le prix est fixé après la visite, selon le nombre de caméras, l'enregistreur et la longueur du câblage. Les prix affichés ici concernent les serrures connectées.</p>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
   <section class="section" id="services">
     <div class="wrap">
       <span class="eyebrow">Ce que nous vendons et installons</span>
-      <h2>Nos services</h2>
-      <p class="lead">Tout ce qui touche à la vidéosurveillance et à la sécurité au même endroit : le matériel, l'installation, le réglage et l'accès depuis le téléphone.</p>
+      <h2>Quatre services, chacun clair</h2>
+      <p class="lead">Voilà ce que nous vendons et posons. Le prix est affiché pour les serrures ; le reste est fixé après la visite.</p>
 
-      <div class="grid cards" style="margin-top:28px">
+      <div class="grid cards" style="margin-top:26px">
         <article class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12a2 2 0 0 1 2 2v1H5a2 2 0 0 1-2-2V7Z"/><circle cx="19" cy="10" r="2.4"/><path d="M9 10v6M6 16h6"/></svg></div>
           <h3>Caméras de surveillance</h3>
-          <p>Caméras intérieures et extérieures, haute définition et vision nocturne, placées pour couvrir les entrées et les passages sans angle mort.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="17" r="1"/></svg></div>
-          <h3>Enregistreurs et stockage</h3>
-          <p>Enregistreurs et disques dimensionnés selon le nombre de caméras et la durée d'enregistrement dont vous avez réellement besoin.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="16" width="18" height="5" rx="1.5"/><path d="M7 16v-6h2v6M11 16V6h2v10M16 16V9h2v7"/><circle cx="8" cy="8" r="1.2"/><circle cx="12" cy="4" r="1.2"/><circle cx="17" cy="6.5" r="1.2"/></svg></div>
-          <h3>Réseau et câblage</h3>
-          <p>Câblage propre, switchs et raccordement correct des caméras au réseau : la plupart des pannes viennent du réseau, pas de la caméra.</p>
-        </article>
-        <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 19h2"/><path d="M9.5 6.5h5v5h-5z"/></svg></div>
-          <h3>Visionnage à distance</h3>
-          <p>Configuration de l'application sur votre téléphone pour voir les caméras où que vous soyez, avec votre propre compte et un contrôle des accès.</p>
+          <p>Caméras et enregistreur choisis selon le local, pas selon le carton.</p>
+          <ul class="bullets">
+            <li>Caméras intérieures et extérieures</li>
+            <li>Haute définition et vision nocturne</li>
+            <li>Entrées et passages couverts sans angle mort</li>
+            <li>Enregistreur et disque selon la durée voulue</li>
+          </ul>
         </article>
         <article class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3.5v5.2c0 5-3.4 8.4-8 9.8-4.6-1.4-8-4.8-8-9.8V6.5L12 3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>Sécurité et contrôle d'accès</h3>
-          <p>Systèmes de sécurité et contrôle des entrées et sorties, coordonnés avec la vidéosurveillance dans un seul ensemble.</p>
+          <h3>Système d'alarme</h3>
+          <p>Capteurs et sirène, pour être averti même quand vous n'êtes pas sur place.</p>
+          <ul class="bullets">
+            <li>Détecteurs de mouvement et sirène</li>
+            <li>Contrôle et notification sur le téléphone</li>
+            <li>Intégré aux caméras dans un même système</li>
+          </ul>
         </article>
         <article class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 1 0 5 5L21 21l-9.7-9.7Z"/><path d="M6 3v4M4 5h4"/></svg></div>
-          <h3>Maintenance et intervention</h3>
-          <p>Nettoyage et réglage du matériel, dépannage, remplacement de ce qui ne fonctionne plus, pour que le système reste utilisable.</p>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg></div>
+          <h3>Système sonore</h3>
+          <p>Le son du commerce, de la salle et des annonces : enceintes, micro et diffusion réglée.</p>
+          <ul class="bullets">
+            <li>Enceintes au plafond ou au mur</li>
+            <li>Micro et réglage du son</li>
+            <li>Musique et annonces pour les commerces</li>
+          </ul>
         </article>
         <article class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/><path d="M12 16.9V18.5"/></svg></div>
           <h3>Serrures connectées</h3>
-          <p>Vente et pose de serrures connectées : ouverture par visage, empreinte, code ou badge, avec clé de secours.</p>
+          <p>Une serrure par porte, à prix affiché : <a href="#tarifs">voir les tarifs</a>.</p>
+          <ul class="bullets">
+            <li>Ouverture par visage, empreinte, code ou badge</li>
+            <li>Clé mécanique de secours</li>
+            <li>Pose sur portes bois et métal</li>
+          </ul>
         </article>
+      </div>
 
+      <div class="svc-strip">
+        <h3>Et aussi :</h3>
+        <ul>
+          <li>Enregistreurs et stockage</li>
+          <li>Réseau et câblage</li>
+          <li>Visionnage depuis le téléphone</li>
+          <li>Contrôle d'accès</li>
+          <li>Maintenance et intervention</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -732,7 +830,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div class="faq" style="margin-top:26px">
         <details><summary>Combien de temps prend l'installation ?</summary><div class="faq-body">La durée est fixée après la visite, car elle dépend du nombre de caméras, de la surface et de la longueur du câblage. Nous l'annonçons précisément dans la proposition, avant de commencer.</div></details>
         <details><summary>Puis-je voir les caméras depuis mon téléphone ?</summary><div class="faq-body">Oui. Nous configurons l'application sur votre téléphone, nous vous aidons à l'installer et nous vous expliquons comment partager le visionnage avec une autre personne si besoin.</div></details>
-        <details><summary>Quel est le prix ?</summary><div class="faq-body">Nous ne vendons pas un « pack » tout fait avant d'avoir vu le local. Le prix dépend du nombre et du type de caméras, de l'enregistreur et du stockage, et de la longueur du câblage. La proposition est claire : le matériel d'un côté, l'installation de l'autre.</div></details>
+        <details><summary>Quel est le prix ?</summary><div class="faq-body">Nous ne vendons pas un « pack » tout fait avant d'avoir vu le local. Pour les caméras et l'alarme, le prix dépend du nombre et du type de caméras, de l'enregistreur et du stockage, et de la longueur du câblage. Pour les serrures connectées, le prix est affiché plus haut, dans la section Tarifs.</div></details>
         <details><summary>Y a-t-il une maintenance après l'installation ?</summary><div class="faq-body">Oui. Nous assurons la maintenance et les interventions après l'installation : nettoyage des optiques, réglages, dépannage et remplacement du matériel en panne.</div></details>
         <details><summary>Faut-il un enregistreur ou le cloud suffit-il ?</summary><div class="faq-body">L'enregistrement local sur disque, à l'intérieur du local, est le plus courant car il ne dépend pas d'Internet. Pendant la visite, nous expliquons la différence franchement et choisissons avec vous ce qui convient à votre local et à votre budget.</div></details>
       </div>
