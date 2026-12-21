@@ -457,6 +457,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .devis .pick{display:grid;grid-template-columns:18px 1fr;gap:0 10px;align-items:start;padding:11px 12px}
 .devis .pick input{width:18px;height:18px;margin:2px 0 0}
 
+.qty-row--single{grid-template-columns:1fr}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308111f'/%3E%3Cpath d='M9 10h14l-9 12h9' stroke='%237fb4ff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
@@ -927,7 +929,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
     <div class="blk" data-blk="locks">
       <h4>أقفال ذكية</h4>
-      <p class="blk-hint">كل باب فسطر بوحدو: النوع، المادة، عدد الأبواب و عدد الأقفال.</p>
+      <p class="blk-hint">كل باب فسطر بوحدو: النوع، المادة و عدد الأبواب. كل باب قفل واحد.</p>
       <div id="lockLines">
         <div class="lockline">
           <div class="ll-head"><span class="ll-num">باب 1</span><button type="button" class="ll-del" hidden>حذف</button></div>
@@ -946,9 +948,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
               <label class="pill"><input type="radio" name="lmat" value="عود" data-price="1400"><span>عود</span></label>
             </div>
           </fieldset>
-          <div class="qty-row">
-            <label class="qty"><span>عدد الأبواب</span><input type="number" name="ldoors" min="1" max="50" step="1" value="1" inputmode="numeric"></label>
-            <label class="qty"><span>عدد الأقفال</span><input type="number" name="llocks" min="1" max="50" step="1" value="1" inputmode="numeric"></label>
+          <div class="qty-row qty-row--single">
+            <label class="qty"><span>عدد الأبواب (قفل لكل باب)</span><input type="number" name="ldoors" min="1" max="50" step="1" value="1" inputmode="numeric"></label>
           </div>
           <p class="ll-sub"><span>مجموع السطر</span><b>—</b></p>
         </div>
@@ -1153,7 +1154,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       camPtz: 'كاميرات PTZ VF', camRec: 'DVR / NVR', camCable: 'الكابل', camDisk: 'الديسك الصلب',
       alarmQty: 'عدد وحدات الألارم', alarmNote: 'تفاصيل الألارم',
       soundQty: 'عدد وحدات الصوت', soundNote: 'تفاصيل الصوت',
-      doorType: 'نوع الباب', doorMat: 'مادة الباب', doorsLbl: 'عدد الأبواب', locksLbl: 'عدد الأقفال', doorsShort: 'الأبواب', locksShort: 'الأقفال', zone: 'منطقة التنقل',
+      doorType: 'نوع الباب', doorMat: 'مادة الباب', doorsLbl: 'عدد الأبواب (قفل لكل باب)', doorsShort: 'الأبواب', onePerDoor: 'قفل واحد لكل باب', zone: 'منطقة التنقل',
       lineN: 'باب', lineSub: 'مجموع السطر', delLine: 'حذف',
       ext: 'خارجي', int: 'داخلي', iron: 'حديد', alu: 'ألمنيوم', wood: 'عود',
       estHead: '— التقدير —', locksLine: 'الأقفال', installLine: 'التركيب', travelLine: 'التنقل',
@@ -1174,7 +1175,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       camPtz: 'Caméras PTZ VF', camRec: 'DVR / NVR', camCable: 'Câble', camDisk: 'Disque dur',
       alarmQty: 'Quantité (alarme)', alarmNote: 'Détails',
       soundQty: 'Quantité (son)', soundNote: 'Détails',
-      doorType: 'Type de porte', doorMat: 'Matériau', doorsLbl: 'Portes', locksLbl: 'Serrures', doorsShort: 'Portes', locksShort: 'Serrures', zone: 'Zone de déplacement',
+      doorType: 'Type de porte', doorMat: 'Matériau', doorsLbl: 'Portes (une serrure par porte)', doorsShort: 'Portes', onePerDoor: 'une serrure par porte', zone: 'Zone de déplacement',
       lineN: 'Porte', lineSub: 'Sous-total ligne', delLine: 'Supprimer',
       ext: 'extérieure', int: 'intérieure', iron: 'fer', alu: 'aluminium', wood: 'bois',
       estHead: '— Estimation —', locksLine: 'Serrures', installLine: 'Pose', travelLine: 'Déplacement',
@@ -1221,9 +1222,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       '<button type="button" class="ll-del">' + T.delLine + '</button></div>' +
       '<fieldset><legend>' + T.doorType + '</legend>' + pillsHTML('ltype_' + i, LTYPE) + '</fieldset>' +
       '<fieldset><legend>' + T.doorMat + '</legend>' + pillsHTML('lmat_' + i, LMAT) + '</fieldset>' +
-      '<div class="qty-row">' +
+      '<div class="qty-row qty-row--single">' +
       '<label class="qty"><span>' + T.doorsLbl + '</span><input type="number" name="ldoors_' + i + '" min="1" max="50" step="1" value="1" inputmode="numeric"></label>' +
-      '<label class="qty"><span>' + T.locksLbl + '</span><input type="number" name="llocks_' + i + '" min="1" max="50" step="1" value="1" inputmode="numeric"></label>' +
       '</div>' +
       '<p class="ll-sub"><span>' + T.lineSub + '</span><b>—</b></p>' +
       '</div>';
@@ -1256,14 +1256,13 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     var t = el.querySelector('input[type="radio"][name^="ltype"]:checked');
     var m = el.querySelector('input[type="radio"][name^="lmat"]:checked');
     var dEl = el.querySelector('input[type="number"][name^="ldoors"]');
-    var lEl = el.querySelector('input[type="number"][name^="llocks"]');
-    var doors = num(dEl), locks = num(lEl);
+    var doors = num(dEl);
     var unit = t ? (parseInt(t.getAttribute('data-price'), 10) || 0) : 0;
     var inst = m ? (parseInt(m.getAttribute('data-price'), 10) || 0) : 0;
     return {
       type: t ? t.value : '', mat: m ? m.value : '',
-      doors: doors, locks: locks, unit: unit, inst: inst,
-      lockCost: t ? locks * unit : 0,
+      doors: doors, unit: unit, inst: inst,
+      lockCost: t ? doors * unit : 0,
       instCost: m ? doors * inst : 0,
       done: !!(t && m && doors > 0),
       el: el
@@ -1331,7 +1330,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   }
   function lockSummary(l, i) {
     return T.lineN + ' ' + (i + 1) + ': ' + l.type + T.sep + l.mat + T.sep +
-      T.doorsShort + ': ' + l.doors + T.sep + T.locksShort + ': ' + l.locks + ' — ' + money(l.lockCost + l.instCost);
+      T.doorsShort + ': ' + l.doors + ' (' + T.onePerDoor + ') — ' + money(l.lockCost + l.instCost);
   }
   function custLines() {
     var L = [];
@@ -1495,10 +1494,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         var rows2 = [];
         c.lines.forEach(function (l, i) {
           if (!l.done) return;
-          rows2.push([T.lineN + ' ' + (i + 1), l.type, l.mat, String(l.doors), String(l.locks), money(l.lockCost + l.instCost)]);
+          rows2.push([T.lineN + ' ' + (i + 1), l.type, l.mat, String(l.doors), money(l.lockCost + l.instCost)]);
         });
-        rows2.push([T.travelLine + (c.zoneLabel ? ' — ' + c.zoneLabel : ''), '', '', '', '', money(c.travel)]);
-        lb.appendChild(mkTable([T.colItem, T.doorType, T.doorMat, T.doorsLbl, T.locksLbl, T.colTotal], rows2,
+        rows2.push([T.travelLine + (c.zoneLabel ? ' — ' + c.zoneLabel : ''), '', '', '', money(c.travel)]);
+        lb.appendChild(mkTable([T.colItem, T.doorType, T.doorMat, T.doorsLbl, T.colTotal], rows2,
           [T.totalLabel, money(c.total)]));
       }
     }
@@ -1556,7 +1555,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   });
   form.addEventListener('input', function (e) {
     var n = e.target.name || '';
-    if (n.indexOf('ldoors') === 0 || n.indexOf('llocks') === 0) render();
+    if (n.indexOf('ldoors') === 0) render();
   });
 
   resetLines();
