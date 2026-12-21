@@ -467,11 +467,17 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 section[id]{scroll-margin-top:118px}
 
 /* ---------- quick section chips (phones and tablets) ---------- */
-.chipbar{position:sticky;top:62px;z-index:45;background:#fff;border-bottom:1px solid var(--line)}
-.chipbar-in{display:flex;gap:8px;overflow-x:auto;padding-block:9px;scrollbar-width:none;-ms-overflow-style:none}
+.chipbar{position:sticky;top:62px;z-index:45;background:#fff;border-bottom:1px solid var(--line);--fade:30px}
+.chipbar::before,.chipbar::after{content:"";position:absolute;top:0;bottom:0;width:var(--fade);pointer-events:none;opacity:0;transition:opacity .18s ease;z-index:2}
+.chipbar::before{inset-inline-start:0;background:linear-gradient(to right,#fff 32%,rgba(255,255,255,0))}
+.chipbar::after{inset-inline-end:0;background:linear-gradient(to left,#fff 32%,rgba(255,255,255,0))}
+.chipbar.can-start::before{opacity:1}
+.chipbar.can-end::after{opacity:1}
+.chipbar-in{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
 .chipbar-in::-webkit-scrollbar{display:none}
-.chipbar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;font-size:.8rem;font-weight:700;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.chipbar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;font-size:.75rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 8px}
 .chipbar a:hover{border-color:#b9c6d8;color:var(--brand-dark)}
+.chipbar a:active{background:#e7effc}
 
 /* ---------- hero media: a real install photo ---------- */
 .hero-media{position:relative;margin-top:4px}
@@ -593,7 +599,7 @@ section[id]{scroll-margin-top:118px}
     <a href="#services">الخدمات</a>
     <a href="#work">أعمالنا</a>
     <a href="#locks">الأقفال</a>
-    <a href="#devis">عرض ثمن</a>
+    <a href="#contact">عرض ثمن</a>
   </div>
 </div>
 
@@ -665,7 +671,7 @@ section[id]{scroll-margin-top:118px}
 
       <div class="example">
         <p><strong>مثال:</strong> باب خارجي حديد فيه 2 أبواب = 2 × (2,600 + 2,000) = <strong>9,200 درهم</strong> · باب داخلي عود = <strong>3,800 درهم</strong> · التنقل داخل الدار البيضاء 250 · <strong>المجموع 13,250 درهم</strong>.</p>
-        <a class="btn btn-solid" href="#devis">حسب ثمن الباب ديالك</a>
+        <a class="btn btn-solid" href="#contact">حسب ثمن الباب ديالك</a>
       </div>
 
       <p class="fineprint">الكاميرات، الألارم و الصوت: الثمن كيتحدد بعد المعاينة، حسب عدد الكاميرات و نوع المسجل و طول الكابلاج. الأثمنة المكتوبة فوق خاصة بالأقفال الذكية.</p>
@@ -1683,6 +1689,24 @@ section[id]{scroll-margin-top:118px}
 
   window.__zytechBuildSheet = buildSheet;
   window.__zytechCompose = compose;
+})();
+
+/* ---------- chip bar: fade the side that still has chips ---------- */
+(function () {
+  var bar = document.querySelector('.chipbar');
+  if (!bar) return;
+  var row = bar.querySelector('.chipbar-in');
+  if (!row) return;
+  function upd() {
+    var max = row.scrollWidth - row.clientWidth;
+    var pos = Math.abs(row.scrollLeft);
+    bar.classList.toggle('can-end', max - pos > 4);
+    bar.classList.toggle('can-start', pos > 4);
+  }
+  row.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  if (window.ResizeObserver) new ResizeObserver(upd).observe(row);
+  upd();
 })();
 
 </script>

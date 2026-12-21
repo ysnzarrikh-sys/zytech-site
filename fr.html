@@ -467,11 +467,17 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 section[id]{scroll-margin-top:118px}
 
 /* ---------- quick section chips (phones and tablets) ---------- */
-.chipbar{position:sticky;top:62px;z-index:45;background:#fff;border-bottom:1px solid var(--line)}
-.chipbar-in{display:flex;gap:8px;overflow-x:auto;padding-block:9px;scrollbar-width:none;-ms-overflow-style:none}
+.chipbar{position:sticky;top:62px;z-index:45;background:#fff;border-bottom:1px solid var(--line);--fade:30px}
+.chipbar::before,.chipbar::after{content:"";position:absolute;top:0;bottom:0;width:var(--fade);pointer-events:none;opacity:0;transition:opacity .18s ease;z-index:2}
+.chipbar::before{inset-inline-start:0;background:linear-gradient(to right,#fff 32%,rgba(255,255,255,0))}
+.chipbar::after{inset-inline-end:0;background:linear-gradient(to left,#fff 32%,rgba(255,255,255,0))}
+.chipbar.can-start::before{opacity:1}
+.chipbar.can-end::after{opacity:1}
+.chipbar-in{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
 .chipbar-in::-webkit-scrollbar{display:none}
-.chipbar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;font-size:.8rem;font-weight:700;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.chipbar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;font-size:.75rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 8px}
 .chipbar a:hover{border-color:#b9c6d8;color:var(--brand-dark)}
+.chipbar a:active{background:#e7effc}
 
 /* ---------- hero media: a real install photo ---------- */
 .hero-media{position:relative;margin-top:4px}
@@ -577,9 +583,9 @@ section[id]{scroll-margin-top:118px}
   <div class="wrap chipbar-in">
     <a href="#tarifs">Tarifs</a>
     <a href="#services">Services</a>
-    <a href="#work">Réalisations</a>
+    <a href="#work">Travaux</a>
     <a href="#locks">Serrures</a>
-    <a href="#devis">Devis</a>
+    <a href="#contact">Devis</a>
   </div>
 </div>
 
@@ -650,7 +656,7 @@ section[id]{scroll-margin-top:118px}
 
       <div class="example">
         <p><strong>Exemple :</strong> porte extérieure en fer à 2 portes = 2 × (2 600 + 2 000) = <strong>9 200 DH</strong> · porte intérieure en bois = <strong>3 800 DH</strong> · déplacement à Casablanca 250 · <strong>total 13 250 DH</strong>.</p>
-        <a class="btn btn-solid" href="#devis">Calculez le prix de votre porte</a>
+        <a class="btn btn-solid" href="#contact">Calculez le prix de votre porte</a>
       </div>
 
       <p class="fineprint">Caméras, alarme et son : le prix est fixé après la visite, selon le nombre de caméras, l'enregistreur et la longueur du câblage. Les prix affichés ici concernent les serrures connectées.</p>
@@ -1611,6 +1617,24 @@ section[id]{scroll-margin-top:118px}
 
   window.__zytechBuildSheet = buildSheet;
   window.__zytechCompose = compose;
+})();
+
+/* ---------- chip bar: fade the side that still has chips ---------- */
+(function () {
+  var bar = document.querySelector('.chipbar');
+  if (!bar) return;
+  var row = bar.querySelector('.chipbar-in');
+  if (!row) return;
+  function upd() {
+    var max = row.scrollWidth - row.clientWidth;
+    var pos = Math.abs(row.scrollLeft);
+    bar.classList.toggle('can-end', max - pos > 4);
+    bar.classList.toggle('can-start', pos > 4);
+  }
+  row.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  if (window.ResizeObserver) new ResizeObserver(upd).observe(row);
+  upd();
 })();
 
 </script>
